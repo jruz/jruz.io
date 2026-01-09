@@ -18,6 +18,28 @@ outdated:
 update:
     npx npm-check-updates -i
 
+lint: lint-js lint-css lint-cljs lint-yaml lint-nix
+
+lint-js:
+    npx biome check .
+
+lint-css:
+    npx stylelint "src/**/*.css"
+
+lint-cljs:
+    nix run nixpkgs#clj-kondo -- --lint src
+
+lint-yaml:
+    nix run nixpkgs#yamllint -- -c .yamllint.yaml deployment/
+
+lint-nix:
+    nix run nixpkgs#statix -- check .
+    nix run nixpkgs#deadnix -- .
+
+fmt:
+    npx biome format --write .
+    npx stylelint "src/**/*.css" --fix
+
 build:
     npx vite build
 
