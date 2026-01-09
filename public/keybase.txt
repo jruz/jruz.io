@@ -1,0 +1,75 @@
+==================================================================
+https://keybase.io/jruz
+--------------------------------------------------------------------
+
+I hereby claim:
+
+  * I am an admin of https://jruz.io
+  * I am jruz (https://keybase.io/jruz) on keybase.
+  * I have a public key with fingerprint 903C FC4A 652A 829E 11D6  CDBF CECD 4EB5 EC6A AF54
+
+To do so, I am signing this object:
+
+{
+  "body": {
+    "key": {
+      "eldest_kid": "01205f19c3d5ffd691b8b07cee462bf5d04aea508113210b83ca7ab490b5405be5280a",
+      "fingerprint": "903cfc4a652a829e11d6cdbfcecd4eb5ec6aaf54",
+      "host": "keybase.io",
+      "key_id": "cecd4eb5ec6aaf54",
+      "kid": "0101090f54dc236c1fd723572a87c29769e9adef93c2afa0eea945974bf986e07f920a",
+      "uid": "dd0b980cb697a746822a9329391c4b19",
+      "username": "jruz"
+    },
+    "service": {
+      "hostname": "jruz.io",
+      "protocol": "https:"
+    },
+    "type": "web_service_binding",
+    "version": 1
+  },
+  "ctime": 1548763281,
+  "expire_in": 157680000,
+  "prev": "c40268aa593340611fbd18d6c74d51bb4ae446f6e34087f06e3e9160b2ca3c5d",
+  "seqno": 12,
+  "tag": "signature"
+}
+
+which yields the signature:
+
+-----BEGIN PGP MESSAGE-----
+Version: Keybase OpenPGP v2.0.80
+Comment: https://keybase.io/crypto
+
+yMNoAnicbVJtUFRVGN7NRKP4EmoqjOTuhKNszP2+9ywm0GDIR8gIYRm1nnvuuXAF
+9q67yyogFgHyMZUCoQmTMpVTIkQYZGVWSyg0GDMQkF/jhFpJ4+AA4Qwm0F3KmX50
+zo9zznue5znP+563x2+Jwdc48GNq183t7RnGfs++AkNWWmxtMSFpciFhKSZy8eKC
+82TsdFlzVZmwECRFk5xCAcTInKLIPKAkUSIFhDHL05LCySQLMeRIkaIYmiIlkUFQ
+gBILSIljSU7CHC2SkDATimrLxg67Q7W5dFlAMkhBLOQ5Goo0wBQl80iWFISRzGKJ
+w4iHUOFYnZijOb0M3ZwEnThK1fSYfrAu2vsf/D3f+gSkHpIRzfCIUmSBZjhBf05A
+NBB4gAGUsQIYREMFkhhDwHJAYCUFiDwmBQXQi74LFuVkmZSASCKJBwIUWF6kaQgY
+GjCAQqxEAS/QiR02mI919HZHQRFRYib0iFtF2FtUbxb/uf0nDbtDc2lIy9ODOS6X
+3WnxklyFdi9qJ5as//KtkmqT9fLpDDd2OFXNRlgoHYlcqleQ4lhR4BlapMwE3mVX
+HdiqehGcwIukPrzvYLe3WCxJ8yKEHGAYluQpSpFkStQLL7AyR0mS/pMsyys81m9F
+QSH1DQYUT0o0ggziZMKb0Q6bpmvTuk+YrWs61WwbdBU4MFHS7cm632D0Nfgsvc/b
+VwbfBwLvddsdMWABV8+UZzeENCZMX2pMbKnLyR8Pde5pebGxbmKb0a+6dMXjP/3W
+ezhualtwcEPZVjQuxa1M3Wh7JKvSdbbdFD7LwajlOIFq+KbzBc+36oY9jx15fazt
+mPWPrpC2ntgZ84XXztCTWozxcljkK6PmZxZKuYRftQP99vrwq3k7PDvbrfGRTT9E
+Hs09bYhYG/sZj8LU1HMZKb1jJSDq6w0l100vDVrpqfYjH8SXin13oi8kV3Wu60k+
+TFvmqi91zRYvi1M3fXx8ZDLRx1bZvz+gzZWKEm3uU68eWOqf9FVDxI1j69PfnTrh
+WXNu73zl9WtDBX5JFcmdDy2JaZIj7tZik0/m/N7jSaEP93V88WF5cUz0eNkyz6PD
+3w1zm1M2+63vrW0N3DqjtBz8/fbQlSC14yNlJLKoYjim4fl0sc4flsU++cuDLyfk
+9w4M3jrbXX/VGjfx16bM+saB+ZTMG620ELz6Sk3yfq3o1BnE+C6MnPj02uT06Ymd
+YnhkXl/n02/eKgEB75U/sfvm97Ose3qdFPDnwc+3cBcrOlZPXt4YVeXqfj96gGpZ
+MXfx57HmoyOa/XZaSxDnWDt2/pNnq40xTa2hUeH2fSvjh4Qyc2FYf42P+FRN5nMn
+33lr99tbsGWXMvpGz9zyNV/erToZfj7PNBrcnGEKCsnvKx0fLAxKSz/kzx9a1Wyr
+NbmThgL/Btq3vTU=
+=CBR2
+-----END PGP MESSAGE-----
+
+And finally, I am proving ownership of this host by posting or
+appending to this document.
+
+View my publicly-auditable identity here: https://keybase.io/jruz
+
+==================================================================
