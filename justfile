@@ -3,6 +3,12 @@ server := "hetzner"
 remote_path := "/var/www/sites/" + site
 traefik_path := "/etc/traefik/dynamic"
 
+shell:
+    nix develop --command nu
+
+claude:
+    nix develop --command claude --dangerously-skip-permissions
+
 dev:
     npx vite
 

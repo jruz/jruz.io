@@ -47,6 +47,11 @@ deployment/
 
 ## Development
 
+Enter nix shell for pinned Node.js:
+```
+nix develop
+```
+
 Install dependencies and start dev server:
 ```
 npm install
@@ -60,6 +65,6 @@ Traefik route is deployed to `/etc/traefik/dynamic/jruz.io.yaml`.
 
 ## Prerequisites
 
-- Node.js 24+
+- Nix with flakes enabled (or Node.js 24+)
 - SSH access to `hetzner` (configured in ~/.ssh/config)
 - Infrastructure deployed via `../hetzner`
