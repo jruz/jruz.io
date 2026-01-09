@@ -3,20 +3,35 @@ server := "hetzner"
 remote_path := "/var/www/sites/" + site
 traefik_path := "/etc/traefik/dynamic"
 
+dev:
+    npx vite
+
+outdated:
+    npm outdated || true
+
+update:
+    npx npm-check-updates -i
+
+build:
+    npx vite build
+
+preview:
+    npx vite preview
+
 check:
     @echo "Checking files..."
-    @test -f public/index.html || (echo "Missing public/index.html" && exit 1)
+    @test -d dist || (echo "Run 'just build' first" && exit 1)
     @test -f deployment/traefik-route.yaml || (echo "Missing traefik-route.yaml" && exit 1)
     @echo "All checks passed"
 
-deploy:
+deploy: build
     just deploy-files
     just deploy-route
 
 deploy-files:
     @echo "Deploying files to {{server}}:{{remote_path}}..."
     ssh {{server}} "bash -c 'mkdir -p {{remote_path}}'"
-    rsync -avz --delete public/ {{server}}:{{remote_path}}/
+    rsync -avz --delete dist/ {{server}}:{{remote_path}}/
     @echo "Files deployed"
 
 deploy-route:
