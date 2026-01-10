@@ -1,22 +1,36 @@
 precision mediump float;
 
-#pragma glslify: noise = require('glsl-noise/simplex/3d')
+#pragma glslify: snoise = require('glsl-noise/simplex/3d')
 
 uniform float time;
 uniform vec2 resolution;
+uniform float dpr;
+uniform vec3 backgroundColor;
+uniform vec3 cloudColor;
+uniform float cloudScale;
+uniform float cloudDriftSpeed;
+uniform float cloudContrast;
+
+float sampleCloudDensity(vec2 position, float driftTime, float scale) {
+  float rawDensity = snoise(vec3(position * scale, driftTime));
+  float positiveDensity = rawDensity * 0.5 + 0.5;
+  float sharpDensity = smoothstep(
+    0.5 - cloudContrast,
+    0.5 + cloudContrast,
+    positiveDensity
+  );
+  return sharpDensity;
+}
 
 void main() {
-  vec2 uv = gl_FragCoord.xy / resolution;
+  vec2 screenPosition = gl_FragCoord.xy / resolution;
+  float aspectRatio = resolution.x / resolution.y;
+  vec2 squarePosition = vec2(screenPosition.x * aspectRatio, screenPosition.y);
 
-  float t = time * 0.1;
+  float driftTime = time * cloudDriftSpeed;
 
-  float n1 = noise(vec3(uv * 2.0, t)) * 0.5 + 0.5;
-  float n2 = noise(vec3(uv * 4.0 + 100.0, t * 0.7)) * 0.5 + 0.5;
-  float n3 = noise(vec3(uv * 8.0 + 200.0, t * 0.5)) * 0.5 + 0.5;
+  float density = sampleCloudDensity(squarePosition, driftTime, cloudScale);
+  vec3 finalColor = mix(backgroundColor, cloudColor, density);
 
-  float n = n1 * 0.6 + n2 * 0.3 + n3 * 0.1;
-
-  float intensity = 0.03 + n * 0.04;
-
-  gl_FragColor = vec4(vec3(intensity), 1.0);
+  gl_FragColor = vec4(finalColor, 1.0);
 }
