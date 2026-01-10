@@ -1,0 +1,28 @@
+when:
+  - event: push
+    branch: main
+  - event: pull_request
+
+steps:
+  - name: build
+    image: gcr.io/kaniko-project/executor:latest
+    commands:
+      - >
+        /kaniko/executor
+        --context .
+        --destination registry:5000/www:${CI_COMMIT_SHA}
+        --insecure
+    when:
+      event: push
+      branch: main
+
+  - name: build-preview
+    image: gcr.io/kaniko-project/executor:latest
+    commands:
+      - >
+        /kaniko/executor
+        --context .
+        --destination registry:5000/www:pr-${CI_COMMIT_PULL_REQUEST}
+        --insecure
+    when:
+      event: pull_request
