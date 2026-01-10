@@ -18,10 +18,14 @@
             deadnix
             just
             nodejs_24
+            playwright-driver.browsers
             statix
+            yamllint
           ];
 
           shellHook = ''
+            export PLAYWRIGHT_BROWSERS_PATH=${pkgs.playwright-driver.browsers}
+            export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
             echo "jruz.io dev shell"
             echo "node: $(node --version)"
           '';

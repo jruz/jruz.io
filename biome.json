@@ -4,8 +4,8 @@
     "includes": [
       "*.json",
       "plugins/**/*.js",
-      "src/**/*.html",
-      "src/**/*.js",
+      "src/**/*.ts",
+      "playwright/**/*.ts",
       "vite.config.js"
     ]
   },

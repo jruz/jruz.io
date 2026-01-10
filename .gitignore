@@ -1,9 +1,15 @@
 .DS_Store
 *.log
 
-dist/
+build/
+dist/*
+!dist/.gitkeep
 node_modules/
+playwright/lighthouse-report/
+test-results/
+test/*.png
 
+.lsp/
 .squint_repl/
 .vite/
 *.mjs

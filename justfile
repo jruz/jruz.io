@@ -1,8 +1,3 @@
-site := "jruz.io"
-server := "hetzner"
-remote_path := "/var/www/sites/" + site
-traefik_path := "/etc/traefik/dynamic"
-
 shell:
     nix develop --command nu
 
@@ -13,7 +8,7 @@ dev:
     npx vite
 
 outdated:
-    npm outdated || true
+    npm outdated
 
 update:
     npx npm-check-updates -i
@@ -27,14 +22,14 @@ lint-css:
     npx stylelint "src/**/*.css"
 
 lint-cljs:
-    nix run nixpkgs#clj-kondo -- --lint src
+    clj-kondo --lint src
 
 lint-yaml:
-    nix run nixpkgs#yamllint -- -c .yamllint.yaml deployment/
+    fd -e yaml -e yml -d 1 --hidden -x yamllint -c .yamllint.yaml
 
 lint-nix:
-    nix run nixpkgs#statix -- check .
-    nix run nixpkgs#deadnix -- .
+    statix check .
+    deadnix .
 
 fmt:
     npx biome format --write .
@@ -47,28 +42,19 @@ preview:
     npx vite preview
 
 check:
-    @echo "Checking files..."
-    @test -d dist || (echo "Run 'just build' first" && exit 1)
-    @test -f deployment/traefik-route.yaml || (echo "Missing traefik-route.yaml" && exit 1)
-    @echo "All checks passed"
+    just lint
 
-deploy: build
-    just deploy-files
-    just deploy-route
+playwright *args:
+    npx playwright test {{ args }}
 
-deploy-files:
-    @echo "Deploying files to {{server}}:{{remote_path}}..."
-    ssh {{server}} "bash -c 'mkdir -p {{remote_path}}'"
-    rsync -avz --delete dist/ {{server}}:{{remote_path}}/
-    @echo "Files deployed"
+playwright-ui:
+    npx playwright test --ui
 
-deploy-route:
-    @echo "Deploying Traefik route..."
-    scp deployment/traefik-route.yaml {{server}}:{{traefik_path}}/{{site}}.yaml
-    @echo "Route deployed (Traefik auto-reloads)"
+playwright-update:
+    npx playwright test --update-snapshots
 
 status:
-    @curl -s -o /dev/null -w "Site status: %{http_code}\n" https://{{site}}
+    @curl -s -o /dev/null -w "Site status: %{http_code}\n" https://www.jruz.io
 
 logs:
-    ssh {{server}} "journalctl -u nginx -f"
+    ssh hetzner "podman logs -f www"
