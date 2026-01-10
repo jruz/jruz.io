@@ -1,14 +1,24 @@
 import { defineConfig } from "vite";
-import glslify from "vite-plugin-glslify";
-import squint from "./plugins/vite-plugin-squint.js";
+import compression from "vite-plugin-compression";
+import glslify from "./plugins/vite-plugin-glslify.js";
+import pug from "./plugins/vite-plugin-pug.js";
 
 export default defineConfig({
   root: "src",
-  publicDir: "../public",
-  plugins: [squint(), glslify()],
+  publicDir: "static",
+  plugins: [
+    glslify(),
+    pug(),
+    compression({ algorithm: "gzip" }),
+    compression({ algorithm: "brotliCompress" }),
+  ],
+  server: {
+    port: Number(process.env.PORT) || 5199,
+  },
   build: {
     target: "esnext",
     minify: "esbuild",
+    cssMinify: "lightningcss",
     outDir: "../dist",
     emptyOutDir: true,
   },

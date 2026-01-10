@@ -8,14 +8,18 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.11",
+    "@playwright/test": "1.57.0",
+    "@tsconfig/strictest": "2.0.8",
     "glsl-noise": "0.0.0",
     "glslify": "7.1.1",
     "lightningcss": "1.30.2",
-    "playwright": "^1.57.0",
-    "squint-cljs": "0.9.182",
+    "playwright-lighthouse": "4.0.0",
+    "pug": "3.0.3",
+    "pug-lint": "2.7.0",
     "stylelint": "16.26.1",
     "stylelint-config-standard": "39.0.1",
-    "vite": "6.4.1",
-    "vite-plugin-glslify": "2.3.0"
+    "typescript": "5.9.3",
+    "vite": "7.3.1",
+    "vite-plugin-compression": "0.5.1"
   }
 }
