@@ -13,7 +13,7 @@ Personal static website built with TypeScript, Vite, and WebGL.
 
 The site runs as a container on a Hetzner VPS:
 
-1. Static files served by Caddy (configured in `Caddyfile`)
+1. Static files served by static-web-server (configured in `config.toml`)
 2. caddy-docker-proxy handles TLS termination and routing
 3. Security headers, CSP, and compression configured at the container level
 

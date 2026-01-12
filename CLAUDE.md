@@ -15,9 +15,9 @@ Personal static website deployed to Hetzner VPS.
 
 This site deploys to the shared infrastructure in `../hetzner`:
 
-- Static files served by Caddy in container (see `Caddyfile`)
+- Static files served by static-web-server in container (see `config.toml`)
 - Reverse proxy: caddy-docker-proxy handles TLS termination and routing
-- Security headers, CSP, and compression configured in this repo's `Caddyfile`
+- Security headers, CSP, and compression configured in `config.toml`
 - The reverse proxy passes headers through unchanged
 - No database needed
 
