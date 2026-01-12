@@ -12,9 +12,9 @@ steps:
   - name: build
     image: bash
     environment:
-      IMAGE: registry:5000/www:main-${CI_COMMIT_SHA}
+      IMAGE: registry:5000/www:main
     commands:
-      - kaniko --context . --destination $IMAGE --insecure
+      - kaniko --context . --destination $IMAGE --label org.opencontainers.image.revision=${CI_COMMIT_SHA} --insecure
       - trivy image --insecure --exit-code 1 --severity CRITICAL $IMAGE
     when:
       event: push
@@ -23,9 +23,9 @@ steps:
   - name: build-pr
     image: bash
     environment:
-      IMAGE: registry:5000/www:pr-${CI_COMMIT_PULL_REQUEST}-${CI_COMMIT_SHA}
+      IMAGE: registry:5000/www:pr-${CI_COMMIT_PULL_REQUEST}
     commands:
-      - kaniko --context . --destination $IMAGE --insecure
+      - kaniko --context . --destination $IMAGE --label org.opencontainers.image.revision=${CI_COMMIT_SHA} --insecure
       - trivy image --insecure --exit-code 1 --severity CRITICAL $IMAGE
     when:
       event: pull_request
