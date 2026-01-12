@@ -2,7 +2,7 @@
 host = "::"
 port = 8080
 root = "/public"
-health = true
+health = false
 compression = true
 security-headers = true
 
