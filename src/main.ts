@@ -1,7 +1,7 @@
 import type { DefaultContext, Regl } from "regl";
 import createRegl from "regl";
-import frag from "./shaders/background.frag";
-import vert from "./shaders/background.vert";
+import { shader as frag } from "./shaders/background.frag";
+import { shader as vert } from "./shaders/background.vert";
 
 const config = {
   backgroundColor: [0.05, 0.15, 0.2],

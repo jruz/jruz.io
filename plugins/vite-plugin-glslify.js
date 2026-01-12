@@ -3,7 +3,7 @@ import { compile } from "glslify";
 
 const SHADER_REGEX = /\.(vert|frag|glsl)$/;
 
-export default function glslifyPlugin() {
+export function glslifyPlugin() {
   return {
     name: "vite-plugin-glslify",
     transform(code, id) {
@@ -11,7 +11,7 @@ export default function glslifyPlugin() {
         return null;
       }
       const compiled = compile(code, { basedir: dirname(id) });
-      return { code: `export default ${JSON.stringify(compiled)};` };
+      return { code: `export const shader = ${JSON.stringify(compiled)};` };
     },
   };
 }

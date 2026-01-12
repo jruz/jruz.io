@@ -1,9 +1,7 @@
 declare module "*.frag" {
-  const shader: string;
-  export default shader;
+  export const shader: string;
 }
 
 declare module "*.vert" {
-  const shader: string;
-  export default shader;
+  export const shader: string;
 }

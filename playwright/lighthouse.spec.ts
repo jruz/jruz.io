@@ -9,7 +9,6 @@ const thresholds = {
 };
 
 test.describe("lighthouse", () => {
-  test.setTimeout(60_000);
   test.skip(({ browserName }) => browserName !== "chromium", "Chromium only");
 
   test("meets performance thresholds", async ({ page }, testInfo) => {

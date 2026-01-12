@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { compile } from "pug";
 
-export default function pugPlugin() {
+export function pugPlugin() {
   let root = "";
 
   function compilePug(pugPath) {

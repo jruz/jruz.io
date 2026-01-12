@@ -1,17 +1,20 @@
+import process from "node:process";
 import { defineConfig } from "vite";
 import compression from "vite-plugin-compression";
-import glslify from "./plugins/vite-plugin-glslify.js";
-import pug from "./plugins/vite-plugin-pug.js";
+import { glslifyPlugin } from "./plugins/vite-plugin-glslify.js";
+import { pugPlugin } from "./plugins/vite-plugin-pug.js";
 
-if (!process.env.PORT) throw new Error("PORT is required");
+if (!process.env.PORT) {
+  throw new Error("PORT is required");
+}
 const port = Number(process.env.PORT);
 
 export default defineConfig({
   root: "src",
   publicDir: "static",
   plugins: [
-    glslify(),
-    pug(),
+    glslifyPlugin(),
+    pugPlugin(),
     compression({ algorithm: "gzip" }),
     compression({ algorithm: "brotliCompress" }),
   ],

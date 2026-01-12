@@ -18,28 +18,18 @@
     "enabled": true,
     "rules": {
       "recommended": true,
-      "complexity": {
-        "noForEach": "error",
-        "noUselessUndefinedInitialization": "error",
-        "useArrowFunction": "error"
+      "a11y": "on",
+      "complexity": "on",
+      "correctness": "on",
+      "performance": "on",
+      "security": {
+        "noSecrets": {
+          "level": "error",
+          "options": { "entropyThreshold": 60 }
+        }
       },
-      "correctness": {
-        "noUnusedFunctionParameters": "error",
-        "noUnusedImports": "error",
-        "noUnusedVariables": "error"
-      },
-      "style": {
-        "noNegationElse": "error",
-        "noParameterAssign": "error",
-        "useConst": "error",
-        "useExponentiationOperator": "error",
-        "useTemplate": "error"
-      },
-      "suspicious": {
-        "noConsole": "warn",
-        "noDoubleEquals": "error",
-        "noVar": "error"
-      }
+      "style": "on",
+      "suspicious": "on"
     }
   },
   "javascript": {
@@ -53,5 +43,25 @@
     "formatter": {
       "trailingCommas": "none"
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["vite.config.js"],
+      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    },
+    {
+      "includes": ["playwright/**/*.ts"],
+      "linter": {
+        "rules": { "complexity": { "noExcessiveLinesPerFunction": "off" } }
+      }
+    },
+    {
+      "includes": ["src/main.ts"],
+      "linter": { "rules": { "style": { "noMagicNumbers": "off" } } }
+    },
+    {
+      "includes": ["plugins/**/*.js", "vite.config.js"],
+      "linter": { "rules": { "correctness": { "noNodejsModules": "off" } } }
+    }
+  ]
 }
