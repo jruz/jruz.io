@@ -1,9 +1,10 @@
 import { dirname } from "node:path";
 import { compile } from "glslify";
+import type { Plugin } from "vite";
 
 const SHADER_REGEX = /\.(vert|frag|glsl)$/;
 
-export function glslifyPlugin() {
+export function glslifyPlugin(): Plugin {
   return {
     name: "vite-plugin-glslify",
     transform(code, id) {
