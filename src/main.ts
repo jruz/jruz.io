@@ -19,12 +19,17 @@ function getCanvas(): HTMLCanvasElement {
   return canvas;
 }
 
+function getViewport(): VisualViewport {
+  if (!window.visualViewport) {
+    throw new Error("visualViewport not supported");
+  }
+  return window.visualViewport;
+}
+
 function setupCanvas(canvas: HTMLCanvasElement): void {
-  const dpr = window.devicePixelRatio || 1;
-  const width = window.visualViewport?.width ?? window.innerWidth;
-  const height = window.visualViewport?.height ?? window.innerHeight;
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
+  const viewport = getViewport();
+  canvas.width = viewport.width * window.devicePixelRatio;
+  canvas.height = viewport.height * window.devicePixelRatio;
 }
 
 function createDrawBackground(regl: Regl): () => void {
@@ -40,7 +45,7 @@ function createDrawBackground(regl: Regl): () => void {
         ctx.viewportWidth,
         ctx.viewportHeight,
       ],
-      dpr: () => window.devicePixelRatio || 1,
+      dpr: () => window.devicePixelRatio,
       backgroundColor: config.backgroundColor,
       cloudColor: config.cloudColor,
       cloudScale: config.cloudScale,

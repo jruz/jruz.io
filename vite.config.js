@@ -3,6 +3,9 @@ import compression from "vite-plugin-compression";
 import glslify from "./plugins/vite-plugin-glslify.js";
 import pug from "./plugins/vite-plugin-pug.js";
 
+if (!process.env.PORT) throw new Error("PORT is required");
+const port = Number(process.env.PORT);
+
 export default defineConfig({
   root: "src",
   publicDir: "static",
@@ -13,7 +16,7 @@ export default defineConfig({
     compression({ algorithm: "brotliCompress" }),
   ],
   server: {
-    port: Number(process.env.PORT) || 5199,
+    port,
   },
   build: {
     target: "esnext",

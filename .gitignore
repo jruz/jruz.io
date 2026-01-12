@@ -9,9 +9,8 @@ playwright/lighthouse-report/
 test-results/
 test/*.png
 
-.lsp/
-.squint_repl/
 .vite/
 *.mjs
+.lsp
 
 result

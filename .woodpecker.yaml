@@ -4,25 +4,28 @@ when:
   - event: pull_request
 
 steps:
-  - name: build
-    image: gcr.io/kaniko-project/executor:latest
+  - name: check
+    image: bash
     commands:
-      - >
-        /kaniko/executor
-        --context .
-        --destination registry:5000/www:${CI_COMMIT_SHA}
-        --insecure
+      - nix develop --command just check-ci
+
+  - name: build
+    image: bash
+    environment:
+      IMAGE: registry:5000/www:main-${CI_COMMIT_SHA}
+    commands:
+      - kaniko --context . --destination $IMAGE --insecure
+      - trivy image --insecure --exit-code 1 --severity CRITICAL $IMAGE
     when:
       event: push
       branch: main
 
-  - name: build-preview
-    image: gcr.io/kaniko-project/executor:latest
+  - name: build-pr
+    image: bash
+    environment:
+      IMAGE: registry:5000/www:pr-${CI_COMMIT_PULL_REQUEST}-${CI_COMMIT_SHA}
     commands:
-      - >
-        /kaniko/executor
-        --context .
-        --destination registry:5000/www:pr-${CI_COMMIT_PULL_REQUEST}
-        --insecure
+      - kaniko --context . --destination $IMAGE --insecure
+      - trivy image --insecure --exit-code 1 --severity CRITICAL $IMAGE
     when:
       event: pull_request

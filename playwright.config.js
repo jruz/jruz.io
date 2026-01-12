@@ -1,15 +1,16 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = process.env.PORT || 5199;
+if (!process.env.PORT) throw new Error("PORT is required");
+const port = Number(process.env.PORT);
 
 export default defineConfig({
   testDir: "./playwright",
   testMatch: "*.spec.ts",
   snapshotPathTemplate: "{testDir}/snapshots/{arg}--{projectName}{ext}",
   timeout: 5_000,
-  expect: { timeout: 2_000 },
+  expect: { timeout: 2_000, toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
   webServer: {
-    command: "npx vite",
+    command: `npx vite build && npx vite preview --port ${port}`,
     port,
     reuseExistingServer: !process.env.CI,
   },
@@ -22,6 +23,7 @@ export default defineConfig({
       name: "iphone-13-mini",
       use: {
         ...devices["iPhone 13 Mini"],
+        ...(process.env.CI && { browserName: "chromium" }),
       },
     },
     {

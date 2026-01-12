@@ -14,20 +14,29 @@
       {
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            clj-kondo
+            biome
             deadnix
+            fd
             just
             nodejs_24
+            nushell
             playwright-driver.browsers
+            ripgrep
             statix
+            woodpecker-cli
             yamllint
           ];
 
           shellHook = ''
             export PLAYWRIGHT_BROWSERS_PATH=${pkgs.playwright-driver.browsers}
             export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
-            echo "jruz.io dev shell"
-            echo "node: $(node --version)"
+            echo "┌──────────────────────────────┐"
+            echo "│  jruz.io                     │"
+            echo "├──────────────────────────────┤"
+            echo "│  node        $(node --version | tr -d 'v\n' | xargs printf '%-16s')│"
+            echo "│  biome       $(biome --version | cut -d' ' -f2 | tr -d '\n' | xargs printf '%-16s')│"
+            echo "│  playwright  $(printf '%-16s' '${pkgs.playwright-driver.version}')│"
+            echo "└──────────────────────────────┘"
           '';
         };
       }

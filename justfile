@@ -1,3 +1,5 @@
+set dotenv-load
+
 shell:
     nix develop --command nu
 
@@ -13,26 +15,26 @@ outdated:
 update:
     npx npm-check-updates -i
 
-lint: lint-js lint-css lint-cljs lint-yaml lint-nix
+lint: lint-js lint-css lint-yaml lint-nix lint-ci
 
 lint-js:
-    npx biome check .
+    biome check .
 
 lint-css:
     npx stylelint "src/**/*.css"
-
-lint-cljs:
-    clj-kondo --lint src
 
 lint-yaml:
     fd -e yaml -e yml -d 1 --hidden -x yamllint -c .yamllint.yaml
 
 lint-nix:
     statix check .
-    deadnix .
+    deadnix --fail --exclude node_modules .
+
+lint-ci:
+    woodpecker-cli lint --strict .woodpecker.yaml
 
 fmt:
-    npx biome format --write .
+    biome format --write .
     npx stylelint "src/**/*.css" --fix
 
 build:
@@ -43,6 +45,15 @@ preview:
 
 check:
     just lint
+    just check-fail-safe
+
+check-ci:
+    npm ci
+    just check
+    just playwright --grep-invert lighthouse
+
+check-fail-safe:
+    nu scripts/check-fail-safe.nu
 
 playwright *args:
     npx playwright test {{ args }}
@@ -58,3 +69,6 @@ status:
 
 logs:
     ssh hetzner "podman logs -f www"
+
+ci-local:
+    docker run --rm -e CI=true -v "$(pwd):/workspace" -w /workspace --entrypoint bash codeberg.org/jruz/woodpecker-agent:latest -c "nix develop --command just check-ci"

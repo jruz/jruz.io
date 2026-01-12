@@ -4,34 +4,54 @@ Personal static website deployed to Hetzner VPS.
 
 ## Tech Stack
 
-- **squint** - ClojureScript to ES modules compiler
-- **vite** - Build tool and dev server
+- **TypeScript** - Type-safe JavaScript
+- **Vite** - Build tool and dev server
 - **regl** - Functional WebGL
 - **glslify** - GLSL shader modules
 - **Lightning CSS** - CSS transforms and minification
+- **Pug** - HTML templating
 
 ## Architecture
 
 This site deploys to the shared infrastructure in `../hetzner`:
-- Static files served by nginx on the VPS
-- Traefik handles SSL and routing
+
+- Static files served by Caddy in container (see `Caddyfile`)
+- Reverse proxy: caddy-docker-proxy handles TLS termination and routing
+- Security headers, CSP, and compression configured in this repo's `Caddyfile`
+- The reverse proxy passes headers through unchanged
 - No database needed
+
+URLs:
+
+- `jruz.io` - main site
+- `www.jruz.io` - redirects to apex
+- `www-{number}.jruz.io` - PR preview deployments
+
+## Code Style
+
+Follow the patterns defined in the respective skills:
+
+- CSS: `Skill(scss)`
+- Justfile: `Skill(justfile)`
+- Nushell: `Skill(nushell)`
+- TypeScript: `Skill(typescript)`
 
 ## Directory Structure
 
 ```
 src/
-  index.html        # Entry point
-  main.cljs         # Squint entry
+  index.pug         # HTML template
+  main.ts           # TypeScript entry
   style.css         # Styles (native CSS)
   shaders/
     background.vert # Vertex shader
     background.frag # Fragment shader (uses glslify)
 plugins/
-  vite-plugin-squint.js  # Custom vite plugin for squint
+  vite-plugin-glslify.js  # Custom vite plugin for glslify
+  vite-plugin-pug.js      # Custom vite plugin for pug
+scripts/
+  check-fail-safe.nu      # Validates no fallback patterns in code
 dist/               # Build output (deployed to server)
-deployment/
-  traefik-route.yaml
 ```
 
 ## Commands
@@ -39,32 +59,19 @@ deployment/
 - `just dev` - Start dev server with hot reload
 - `just build` - Build for production
 - `just preview` - Preview production build locally
-- `just deploy` - Build and deploy files and route
-- `just deploy-files` - Deploy only built files
-- `just deploy-route` - Deploy only Traefik route
+- `just check` - Run all checks (lint + fail-safe)
+- `just lint` - Run all linters
+- `just fmt` - Format code
 - `just status` - Check if site is live
-- `just logs` - Tail nginx logs
+- `just logs` - Tail container logs
 
 ## Development
 
-Enter nix shell for pinned Node.js:
-```
-nix develop
-```
+Run `just dev` to start the dev server. PORT environment variable is required (set in .env file).
 
-Install dependencies and start dev server:
-```
-npm install
-just dev
-```
+After making changes, run `just check` to ensure linting and fail-safe checks pass.
 
-## Deployment
+## Testing
 
-Built files are deployed to `/var/www/sites/jruz.io/` on the server.
-Traefik route is deployed to `/etc/traefik/dynamic/jruz.io.yaml`.
-
-## Prerequisites
-
-- Nix with flakes enabled (or Node.js 24+)
-- SSH access to `hetzner` (configured in ~/.ssh/config)
-- Infrastructure deployed via `../hetzner`
+- Run `just playwright` to execute E2E tests
+- Use `Skill(chrome)` to debug UI issues in a real browser
