@@ -1,0 +1,31 @@
+# jruz.io
+
+Personal static website built with TypeScript, Vite, and WebGL.
+
+## Tech Stack
+
+- TypeScript + Vite
+- regl (WebGL) + glslify (shaders)
+- Pug (HTML templating)
+- Lightning CSS
+
+## Deployment
+
+The site runs as a container on a Hetzner VPS:
+
+1. Static files served by Caddy (configured in `Caddyfile`)
+2. caddy-docker-proxy handles TLS termination and routing
+3. Security headers, CSP, and compression configured at the container level
+
+## CI/CD
+
+Woodpecker CI runs on every push to `main`:
+
+1. **check** - Linting, fail-safe checks, and Playwright E2E tests
+2. **build** - Builds container image with pre-built assets, scans with Trivy
+
+PR builds create preview deployments.
+
+## License
+
+[CC0 1.0](LICENSE) - Public domain. Do whatever you want, no attribution needed.
