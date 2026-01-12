@@ -3,6 +3,7 @@ import { defineConfig } from "vite";
 import compression from "vite-plugin-compression";
 import { glslifyPlugin } from "./plugins/vite-plugin-glslify.ts";
 import { pugPlugin } from "./plugins/vite-plugin-pug.ts";
+import { stripCrossoriginPlugin } from "./plugins/vite-plugin-strip-crossorigin.ts";
 
 if (!process.env["PORT"]) {
   throw new Error("PORT is required");
@@ -15,6 +16,7 @@ export default defineConfig({
   plugins: [
     glslifyPlugin(),
     pugPlugin(),
+    stripCrossoriginPlugin(),
     compression({ algorithm: "gzip" }),
     compression({ algorithm: "brotliCompress" }),
   ],
