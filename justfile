@@ -24,14 +24,14 @@ lint-css:
     npx stylelint "src/**/*.css"
 
 lint-yaml:
-    fd -e yaml -e yml -d 1 --hidden -x yamllint -c .yamllint.yaml
+    fd -e yaml -e yml --hidden --exclude node_modules -x yamllint -c .yamllint.yaml
 
 lint-nix:
     statix check .
     deadnix --fail --exclude node_modules .
 
 lint-ci:
-    woodpecker-cli lint --strict .woodpecker.yaml
+    woodpecker-cli lint --strict .woodpecker/
 
 fmt:
     biome format --write .

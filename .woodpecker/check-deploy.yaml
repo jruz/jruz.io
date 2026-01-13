@@ -9,7 +9,7 @@ steps:
     commands:
       - nix develop --command just check-ci
 
-  - name: build
+  - name: deploy-prod
     image: bash
     environment:
       IMAGE: registry:5000/www:main
@@ -21,7 +21,7 @@ steps:
       event: push
       branch: main
 
-  - name: build-pr
+  - name: deploy-pr
     image: bash
     environment:
       IMAGE: registry:5000/www:pr-${CI_COMMIT_PULL_REQUEST}
