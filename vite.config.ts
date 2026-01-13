@@ -6,10 +6,11 @@ import { pugPlugin } from "./plugins/vite-plugin-pug.ts";
 import { revisionPlugin } from "./plugins/vite-plugin-revision.ts";
 import { stripCrossoriginPlugin } from "./plugins/vite-plugin-strip-crossorigin.ts";
 
-if (!process.env["PORT"]) {
-  throw new Error("PORT is required");
+const appUrl = process.env["APP_URL"];
+if (!appUrl) {
+  throw new Error("APP_URL is required");
 }
-const port = Number(process.env["PORT"]);
+const port = Number(new URL(appUrl).port);
 
 export default defineConfig({
   root: "src",
@@ -23,6 +24,9 @@ export default defineConfig({
     compression({ algorithm: "brotliCompress" }),
   ],
   server: {
+    port,
+  },
+  preview: {
     port,
   },
   build: {

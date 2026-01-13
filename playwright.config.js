@@ -1,10 +1,10 @@
 import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
-if (!process.env.PORT) {
-  throw new Error("PORT is required");
+const appUrl = process.env.APP_URL;
+if (!appUrl) {
+  throw new Error("APP_URL is required");
 }
-const port = Number(process.env.PORT);
 
 export default defineConfig({
   testDir: "./playwright",
@@ -13,12 +13,14 @@ export default defineConfig({
   timeout: 5000,
   expect: { timeout: 2000, toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
   webServer: {
-    command: `npx vite build && npx vite preview --port ${port}`,
-    port,
+    command: "just preview",
+    url: appUrl,
     reuseExistingServer: !process.env.CI,
+    stdout: "pipe",
+    stderr: "pipe",
   },
   use: {
-    baseURL: `http://localhost:${port}`,
+    baseURL: appUrl,
     actionTimeout: 2000,
   },
   projects: [
