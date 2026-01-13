@@ -20,8 +20,16 @@ export default defineConfig({
     glslifyPlugin(),
     pugPlugin(),
     stripCrossoriginPlugin(),
-    compression({ algorithm: "gzip" }),
-    compression({ algorithm: "brotliCompress" }),
+    compression({
+      algorithm: "gzip",
+      filter: /\.(css|html|js|json|mjs|svg|txt|webmanifest|xml)$/i,
+      threshold: 0,
+    }),
+    compression({
+      algorithm: "brotliCompress",
+      filter: /\.(css|html|js|json|mjs|svg|txt|webmanifest|xml)$/i,
+      threshold: 0,
+    }),
   ],
   server: {
     port,
