@@ -33,6 +33,11 @@ lint-nix:
 lint-ci:
     woodpecker-cli lint --strict .woodpecker/
 
+nushell-lint:
+    #!/usr/bin/env nu
+    ^fd --absolute-path --extension nu --exec nu --commands 'nu-check --debug {}'
+    nu-lint --config nu-lint.toml
+
 fmt:
     biome format --write .
     npx stylelint "src/**/*.css" --fix
