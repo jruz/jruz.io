@@ -7,7 +7,7 @@ claude:
     nix develop --command claude --dangerously-skip-permissions
 
 dev:
-    npx vite
+    npx vite --host
 
 outdated:
     npm outdated
