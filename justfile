@@ -7,21 +7,30 @@ claude:
     nix develop --command claude --dangerously-skip-permissions
 
 dev:
-    npx vite --host
+    bunx vite --host
 
 outdated:
-    npm outdated
+    bun outdated
 
 update:
-    npx npm-check-updates -i
+    bunx npm-check-updates -i
 
-lint: lint-js lint-css lint-yaml lint-nix lint-ci
+lint:
+    just lint-js
+    just lint-css
+    just lint-pug
+    just lint-yaml
+    just lint-nix
+    just lint-ci
 
 lint-js:
     biome check .
 
 lint-css:
-    npx stylelint "src/**/*.css"
+    bunx stylelint "src/**/*.css"
+
+lint-pug:
+    fd -e pug -x bunx pug-lint
 
 lint-yaml:
     fd -e yaml -e yml --hidden --exclude node_modules -x yamllint -c .yamllint.yaml
@@ -40,20 +49,20 @@ nushell-lint:
 
 fmt:
     biome format --write .
-    npx stylelint "src/**/*.css" --fix
+    bunx stylelint "src/**/*.css" --fix
 
 build:
-    npx vite build
+    bunx vite build
 
 preview: build
-    npx vite preview
+    bunx vite preview
 
 check:
     just lint
     just check-fail-safe
 
 check-ci:
-    npm ci
+    bun install --frozen-lockfile
     just check
     just playwright
 
@@ -61,19 +70,19 @@ check-fail-safe:
     nu scripts/check-fail-safe.nu
 
 playwright *args:
-    npx playwright test {{ args }} --grep-invert lighthouse
+    bunx playwright test {{ args }} --grep-invert lighthouse
 
 playwright-production *args:
     APP_URL=https://jruz.io just playwright {{ args }}
 
 playwright-ui:
-    npx playwright test --ui
+    bunx playwright test --ui
 
 playwright-update:
-    npx playwright test --update-snapshots
+    bunx playwright test --update-snapshots
 
 lighthouse:
-    npx playwright test lighthouse
+    bunx playwright test lighthouse
 
 status:
     @curl -s -o /dev/null -w "Site status: %{http_code}\n" https://www.jruz.io

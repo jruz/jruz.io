@@ -21,6 +21,7 @@
             nu-lint.packages.${system}.default
           ] ++ (with pkgs; [
             biome
+            bun
             deadnix
             fd
             just
