@@ -7,7 +7,7 @@ claude:
     nix develop --command claude --dangerously-skip-permissions
 
 dev:
-    bunx vite --host
+    bun vite --host
 
 outdated:
     bun outdated
@@ -16,46 +16,47 @@ update:
     bunx npm-check-updates -i
 
 lint:
-    just lint-js
-    just lint-css
-    just lint-pug
-    just lint-yaml
-    just lint-nix
-    just lint-ci
+    just ci-lint
+    just css-lint
+    just js-lint
+    just nix-lint
+    just nu-lint
+    just pug-lint
+    just yaml-lint
 
-lint-js:
+js-lint:
     biome check .
 
-lint-css:
-    bunx stylelint "src/**/*.css"
+css-lint:
+    bun stylelint "src/**/*.css"
 
-lint-pug:
-    fd -e pug -x bunx pug-lint
+pug-lint:
+    fd -e pug -x bun pug-lint
 
-lint-yaml:
+yaml-lint:
     fd -e yaml -e yml --hidden --exclude node_modules -x yamllint -c .yamllint.yaml
 
-lint-nix:
+nix-lint:
     statix check .
     deadnix --fail --exclude node_modules .
 
-lint-ci:
+ci-lint:
     woodpecker-cli lint --strict .woodpecker/
 
-nushell-lint:
+nu-lint:
     #!/usr/bin/env nu
     ^fd --absolute-path --extension nu --exec nu --commands 'nu-check --debug {}'
     nu-lint --config nu-lint.toml
 
 fmt:
     biome format --write .
-    bunx stylelint "src/**/*.css" --fix
+    bun stylelint "src/**/*.css" --fix
 
 build:
-    bunx vite build
+    bun vite build
 
 preview: build
-    bunx vite preview
+    bun vite preview
 
 check:
     just lint
@@ -70,19 +71,19 @@ check-fail-safe:
     nu scripts/check-fail-safe.nu
 
 playwright *args:
-    bunx playwright test {{ args }} --grep-invert lighthouse
+    bun playwright test {{ args }} --grep-invert lighthouse
 
 playwright-production *args:
     APP_URL=https://jruz.io just playwright {{ args }}
 
 playwright-ui:
-    bunx playwright test --ui
+    bun playwright test --ui
 
 playwright-update:
-    bunx playwright test --update-snapshots
+    bun playwright test --update-snapshots
 
 lighthouse:
-    bunx playwright test lighthouse
+    bun playwright test lighthouse
 
 status:
     @curl -s -o /dev/null -w "Site status: %{http_code}\n" https://www.jruz.io
