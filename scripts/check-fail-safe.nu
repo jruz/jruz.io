@@ -1,7 +1,7 @@
 #!/usr/bin/env nu
 
 def main [] {
-    let result = (^rg -n
+    let result = (rg -n
         -e '\|\|'
         -e '\?\?'
         -g '!bun.lock'

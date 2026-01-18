@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     nu-lint = {
-      url = "git+https://codeberg.org/wvhulle/nu-lint";
+      url = "git+https://codeberg.org/wvhulle/nu-lint?ref=refs/tags/v0.0.129";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -14,11 +14,39 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
+
+        nu-lint-version = "0.0.129";
+
+        nu-lint-bin = pkgs.stdenv.mkDerivation {
+          pname = "nu-lint";
+          version = nu-lint-version;
+
+          src = pkgs.fetchurl {
+            url = "https://codeberg.org/wvhulle/nu-lint/releases/download/v${nu-lint-version}/nu-lint-${
+              if system == "x86_64-linux" then "x86_64-unknown-linux-musl"
+              else if system == "aarch64-linux" then "aarch64-unknown-linux-musl"
+              else throw "Unsupported Linux architecture: ${system}"
+            }.tar.gz";
+            sha256 = if system == "x86_64-linux" then "870173b6a9a3a28f1480d83e82a3cd7e8a472ef9cf669d150154a9ad4b7429e0"
+                     else if system == "aarch64-linux" then "4ea98e20967b82e0310270867cce84c7d08492db67a12451de90fab5d6226005"
+                     else "";
+          };
+
+          sourceRoot = ".";
+
+          installPhase = ''
+            install -Dm755 nu-lint $out/bin/nu-lint
+          '';
+        };
+
+        nu-lint-pkg = if pkgs.stdenv.isDarwin
+          then nu-lint.packages.${system}.default
+          else nu-lint-bin;
       in
       {
         devShells.default = pkgs.mkShell {
           buildInputs = [
-            nu-lint.packages.${system}.default
+            nu-lint-pkg
           ] ++ (with pkgs; [
             biome
             bun

@@ -139,15 +139,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1768392066,
-        "narHash": "sha256-vVRZLe1LgvqVpeAp5aJ7HOfdjQ1d0qe+oA+Knnembx8=",
-        "ref": "refs/heads/main",
-        "rev": "5a29c2624b65c8bf6915251725cf67feb6083c9c",
-        "revCount": 260,
+        "lastModified": 1768664931,
+        "narHash": "sha256-h7aCCpQJv9wP8DwCGkC2bihBezPAuQd0W+AhIKdQpwY=",
+        "ref": "refs/tags/v0.0.129",
+        "rev": "5c650e829973d81e7d59d2935fae40f4cbc865c3",
+        "revCount": 291,
         "type": "git",
         "url": "https://codeberg.org/wvhulle/nu-lint"
       },
       "original": {
+        "ref": "refs/tags/v0.0.129",
         "type": "git",
         "url": "https://codeberg.org/wvhulle/nu-lint"
       }

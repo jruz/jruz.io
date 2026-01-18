@@ -46,7 +46,7 @@ ci-lint:
 nu-lint:
     #!/usr/bin/env nu
     ^fd --absolute-path --extension nu --exec nu --commands 'nu-check --debug {}'
-    nu-lint --config nu-lint.toml
+    nu-lint
 
 fmt:
     biome format --write .
@@ -112,3 +112,9 @@ docker-check-health:
 docker-check-playwright:
     just docker-run
     APP_URL=http://localhost:8080 just playwright
+
+docker-ci-build:
+    docker build --tag jruz-io:ci .
+
+docker-ci-exec *args: docker-ci-build
+    docker run --rm jruz-io:ci nix develop --command {{ args }}
