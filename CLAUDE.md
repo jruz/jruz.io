@@ -71,6 +71,14 @@ Run `just dev` to start the dev server. PORT environment variable is required (s
 
 After making changes, run `just check` to ensure linting and fail-safe checks pass.
 
+## Git Worktrees
+
+Worktrees live in parent directory with prefix: `feat-`, `bugs-`, `refa-`, `deps-`, `tool-`.
+
+- Add: `git worktree add ../tool-add-linting && cd ../tool-add-linting && bun install`
+- Remove: `git worktree remove ../tool-add-linting`
+- List: `git worktree list`
+
 ## Testing
 
 - Run `just playwright` to execute E2E tests
