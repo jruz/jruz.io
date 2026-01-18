@@ -1,0 +1,29 @@
+services:
+  app:
+    image: 127.0.0.1:5000/jruz:${TAG:-main}
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 1
+      update_config:
+        order: start-first
+        failure_action: rollback
+        monitor: 30s
+      rollback_config:
+        order: stop-first
+      labels:
+        - traefik.enable=true
+        - traefik.http.routers.jruz.rule=Host(`${DOMAIN:-jruz.io}`)
+        - traefik.http.routers.jruz.entrypoints=websecure
+        - traefik.http.routers.jruz.tls.certresolver=le
+        - traefik.http.services.jruz.loadbalancer.server.port=8080
+
+networks:
+  traefik-public:
+    external: true

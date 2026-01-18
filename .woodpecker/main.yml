@@ -1,0 +1,47 @@
+when:
+  - event: push
+    branch: main
+  - event: manual
+    branch: main
+
+steps:
+  - name: CHECK
+    image: nixos/nix:2.33.1
+    environment:
+      NIX_CONFIG: experimental-features = nix-command flakes
+    commands:
+      - nix develop --command just check-ci
+
+  - name: BUILD
+    image: nixos/nix:2.33.1
+    environment:
+      NIX_CONFIG: experimental-features = nix-command flakes
+    commands:
+      - nix develop --command just build
+
+  - name: PUSH_IMAGE
+    image: gcr.io/kaniko-project/executor:debug
+    commands:
+      - >-
+        /kaniko/executor
+        --context .
+        --destination server_registry:5000/jruz:${CI_COMMIT_SHA}
+        --destination server_registry:5000/jruz:main
+        --label org.opencontainers.image.revision=${CI_COMMIT_SHA}
+        --insecure-registry server_registry:5000
+
+  - name: DEPLOY
+    image: docker:cli
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      TAG: main
+      DOMAIN: jruz.io
+    commands:
+      - docker pull 127.0.0.1:5000/jruz:main
+      - >-
+        docker stack deploy
+        --compose-file docker-compose.yaml
+        --detach=true
+        --resolve-image always
+        jruz
