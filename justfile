@@ -6,7 +6,7 @@ shell:
 claude:
     nix develop --command claude --dangerously-skip-permissions
 
-dev:
+run:
     bun vite --host
 
 outdated:

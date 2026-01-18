@@ -56,7 +56,7 @@ dist/               # Build output (deployed to server)
 
 ## Commands
 
-- `just dev` - Start dev server with hot reload
+- `just run` - Start dev server with hot reload
 - `just build` - Build for production
 - `just preview` - Preview production build locally
 - `just check` - Run all checks (lint + fail-safe)
@@ -67,7 +67,7 @@ dist/               # Build output (deployed to server)
 
 ## Development
 
-Run `just dev` to start the dev server. PORT environment variable is required (set in .env file).
+Run `just run` to start the dev server. PORT environment variable is required (set in .env file).
 
 After making changes, run `just check` to ensure linting and fail-safe checks pass.
 
