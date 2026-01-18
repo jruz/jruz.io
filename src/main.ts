@@ -4,7 +4,7 @@ import { shader as frag } from "./shaders/background.frag";
 import { shader as vert } from "./shaders/background.vert";
 
 const config = {
-  backgroundColor: [0.0, 0.1938, 0.2981],
+  backgroundColor: [0.1364, 0.31, 0.4211],
   cloudColor: [0.02, 0.05, 0.06],
   cloudScale: 0.5,
   cloudDriftSpeed: 0.1,

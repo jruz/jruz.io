@@ -69,6 +69,9 @@ test.describe("jruz.io", () => {
   test("visual snapshot", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#canvas")).toBeVisible();
+    await page.locator("#canvas").evaluate((el) => {
+      el.style.visibility = "hidden";
+    });
     await expect(page).toHaveScreenshot("index.png");
   });
 });

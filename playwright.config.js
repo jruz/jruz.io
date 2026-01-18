@@ -15,7 +15,7 @@ export default defineConfig({
   webServer: {
     command: "just preview",
     url: appUrl,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     stdout: "pipe",
     stderr: "pipe",
   },

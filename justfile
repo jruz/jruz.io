@@ -76,11 +76,8 @@ playwright *args:
 playwright-production *args:
     APP_URL=https://jruz.io just playwright {{ args }}
 
-playwright-ui:
-    bun playwright test --ui
-
-playwright-update:
-    bun playwright test --update-snapshots
+playwright-update-snapshots:
+    bun playwright test --update-snapshots --grep-invert lighthouse
 
 lighthouse:
     bun playwright test lighthouse
