@@ -20,7 +20,6 @@ lint:
     just css-lint
     just js-lint
     just nix-lint
-    just nu-lint
     just pug-lint
     just yaml-lint
 
@@ -42,11 +41,6 @@ nix-lint:
 
 ci-lint:
     woodpecker-cli lint --strict .woodpecker/
-
-nu-lint:
-    #!/usr/bin/env nu
-    ^fd --absolute-path --extension nu --exec nu --commands 'nu-check --debug {}'
-    nu-lint
 
 fmt:
     biome format --write .
