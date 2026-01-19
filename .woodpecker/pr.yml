@@ -4,18 +4,14 @@ when:
 
 steps:
   - name: CHECK
-    image: nixos/nix:2.33.1
-    environment:
-      NIX_CONFIG: experimental-features = nix-command flakes
+    image: 127.0.0.1:5000/nix-ci:latest
     commands:
       - nix develop --command just check-ci
     when:
       event: pull_request
 
   - name: BUILD
-    image: nixos/nix:2.33.1
-    environment:
-      NIX_CONFIG: experimental-features = nix-command flakes
+    image: 127.0.0.1:5000/nix-ci:latest
     commands:
       - nix develop --command just build
     when:
