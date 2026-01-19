@@ -34,8 +34,9 @@
             echo "┌──────────────────────────────┐"
             echo "│  jruz.io                     │"
             echo "├──────────────────────────────┤"
-            echo "│  node        $(node --version | tr -d 'v\n' | xargs printf '%-16s')│"
+            echo "│  bun         $(bun --version | tr -d '\n' | xargs printf '%-16s')│"
             echo "│  biome       $(biome --version | cut -d' ' -f2 | tr -d '\n' | xargs printf '%-16s')│"
+            echo "│  node        $(node --version | tr -d 'v\n' | xargs printf '%-16s')│"
             echo "│  playwright  $(printf '%-16s' '${pkgs.playwright-driver.version}')│"
             echo "└──────────────────────────────┘"
           '';

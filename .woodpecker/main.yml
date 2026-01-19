@@ -6,25 +6,25 @@ when:
 
 steps:
   - name: CHECK
-    image: 127.0.0.1:5000/nix-ci:latest
+    image: nixos/nix:2.33.1
+    environment:
+      NIX_CONFIG: "experimental-features = nix-command flakes"
     commands:
       - nix develop --command just check-ci
 
-  - name: BUILD
-    image: 127.0.0.1:5000/nix-ci:latest
-    commands:
-      - nix develop --command just build
-
-  - name: PUSH_IMAGE
-    image: gcr.io/kaniko-project/executor:debug
+  - name: BUILD_AND_PUSH
+    image: docker:cli
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
     commands:
       - >-
-        /kaniko/executor
-        --context .
-        --destination server_registry:5000/jruz:${CI_COMMIT_SHA}
-        --destination server_registry:5000/jruz:main
+        docker build
+        --tag 127.0.0.1:5000/jruz:${CI_COMMIT_SHA}
+        --tag 127.0.0.1:5000/jruz:main
         --label org.opencontainers.image.revision=${CI_COMMIT_SHA}
-        --insecure-registry server_registry:5000
+        .
+      - docker push 127.0.0.1:5000/jruz:${CI_COMMIT_SHA}
+      - docker push 127.0.0.1:5000/jruz:main
 
   - name: DEPLOY
     image: docker:cli
@@ -39,5 +39,6 @@ steps:
         docker stack deploy
         --compose-file docker-compose.yaml
         --detach=true
+        --prune
         --resolve-image always
         jruz

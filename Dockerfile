@@ -1,27 +1,14 @@
-FROM ubuntu:24.04
+FROM nixos/nix:2.33.1 AS builder
+ENV NIX_CONFIG="experimental-features = nix-command flakes"
+WORKDIR /app
+COPY . .
+RUN git init && git add --all
+RUN nix develop --command sh -c "bun install --frozen-lockfile && just build"
 
-RUN apt-get update && \
-  apt-get install -y curl xz-utils git sudo && \
-  rm -rf /var/lib/apt/lists/*
-
-RUN useradd -ms /bin/bash nix-user && \
-  echo "nix-user ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
-USER nix-user
-WORKDIR /home/nix-user
-ENV USER=nix-user
-
-RUN curl -L https://nixos.org/nix/install | sh -s -- --no-daemon
-
-ENV PATH="/home/nix-user/.nix-profile/bin:${PATH}"
-ENV NIX_PATH="nixpkgs=channel:nixpkgs-unstable"
-ENV NIX_PROFILES="/nix/var/nix/profiles/default /home/nix-user/.nix-profile"
-ENV NIX_SSL_CERT_FILE="/etc/ssl/certs/ca-certificates.crt"
-
-RUN mkdir -p /home/nix-user/.config/nix && \
-  echo 'experimental-features = nix-command flakes' > /home/nix-user/.config/nix/nix.conf
-
-RUN nix run nixpkgs#hello
-
-WORKDIR /woodpecker/src
-COPY --chown=nix-user:nix-user . .
-RUN git init && git add -A
+FROM docker.io/joseluisq/static-web-server:2-alpine
+COPY config.toml /etc/config.toml
+COPY --from=builder /app/dist/ /public/
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:8080/health.html
+CMD ["static-web-server", "--config-file", "/etc/config.toml"]

@@ -65,20 +65,26 @@ check-fail-safe:
     nu scripts/check-fail-safe.nu
 
 playwright *args:
-    bun playwright test {{ args }} --grep-invert lighthouse
+    npx playwright test {{ args }} --grep-invert lighthouse
 
 playwright-production *args:
     APP_URL=https://jruz.io just playwright {{ args }}
 
 playwright-update-snapshots:
-    bun playwright test --update-snapshots --grep-invert lighthouse
+    npx playwright test --update-snapshots --grep-invert lighthouse
 
 lighthouse:
-    bun playwright test lighthouse
+    npx playwright test lighthouse
 
 docker-ci-build:
-    docker build --tag woodpecker-job:latest .
+    docker build --file Dockerfile.ci --tag woodpecker-job:latest .
 
 docker-ci-check: docker-ci-build
-    docker run --rm -e CI=true wooodpecker-job:latest \
-        bash -c "nix develop --command just check-ci"
+    docker run --rm --env CI=true  woodpecker-job:latest \
+        sh -c "nix develop --command just check-ci"
+
+docker-dist-build: build
+    docker build --tag jruz:latest .
+
+docker-dist-preview: docker-dist-build
+    docker run --rm --publish 8080:8080 jruz:latest
