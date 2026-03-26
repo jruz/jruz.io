@@ -6,39 +6,28 @@ when:
 
 steps:
   - name: CHECK
-    image: nixos/nix:2.33.1
-    environment:
-      NIX_CONFIG: "experimental-features = nix-command flakes"
+    image: bash
     commands:
       - nix develop --command just check-ci
 
   - name: BUILD_AND_PUSH
-    image: docker:cli
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+    image: bash
     commands:
       - >-
         docker build
-        --tag 127.0.0.1:5000/jruz:${CI_COMMIT_SHA}
-        --tag 127.0.0.1:5000/jruz:main
+        --tag registry.jruz.io/jruz:${CI_COMMIT_SHA}
+        --tag registry.jruz.io/jruz:main
         --label org.opencontainers.image.revision=${CI_COMMIT_SHA}
         .
-      - docker push 127.0.0.1:5000/jruz:${CI_COMMIT_SHA}
-      - docker push 127.0.0.1:5000/jruz:main
+      - docker push registry.jruz.io/jruz:${CI_COMMIT_SHA}
+      - docker push registry.jruz.io/jruz:main
 
   - name: DEPLOY
-    image: docker:cli
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    environment:
-      TAG: main
-      DOMAIN: jruz.io
+    image: bash
     commands:
-      - docker pull 127.0.0.1:5000/jruz:main
       - >-
-        docker stack deploy
-        --compose-file docker-compose.yaml
-        --detach=true
-        --prune
-        --resolve-image always
-        jruz
+        nomad job run
+        -var="tag=${CI_COMMIT_SHA}"
+        -var="name=jruz-io"
+        -var="domain=jruz.io"
+        nomad.hcl

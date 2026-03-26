@@ -4,52 +4,42 @@ when:
 
 steps:
   - name: CHECK
-    image: nixos/nix:2.33.1
-    environment:
-      NIX_CONFIG: "experimental-features = nix-command flakes"
+    image: bash
     commands:
       - nix develop --command just check-ci
     when:
       event: pull_request
 
   - name: BUILD_AND_PUSH
-    image: docker:cli
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+    image: bash
     commands:
       - >-
         docker build
-        --tag 127.0.0.1:5000/jruz:pr-${CI_COMMIT_PULL_REQUEST}
+        --tag registry.jruz.io/jruz:${CI_COMMIT_SHA}
         --label org.opencontainers.image.revision=${CI_COMMIT_SHA}
         .
-      - docker push 127.0.0.1:5000/jruz:pr-${CI_COMMIT_PULL_REQUEST}
+      - docker push registry.jruz.io/jruz:${CI_COMMIT_SHA}
     when:
       event: pull_request
 
   - name: DEPLOY
-    image: docker:cli
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    environment:
-      TAG: pr-${CI_COMMIT_PULL_REQUEST}
-      DOMAIN: jruz-${CI_COMMIT_PULL_REQUEST}.jruz.io
+    image: bash
     commands:
-      - docker pull 127.0.0.1:5000/jruz:pr-${CI_COMMIT_PULL_REQUEST}
       - >-
-        docker stack deploy
-        --compose-file docker-compose.yaml
-        --detach=true
-        --prune
-        --resolve-image always
-        jruz-${CI_COMMIT_PULL_REQUEST}
+        nomad job run -output
+        -var="tag=${CI_COMMIT_SHA}"
+        -var="name=jruz-io-pr-${CI_COMMIT_PULL_REQUEST}"
+        -var="domain=jruz-${CI_COMMIT_PULL_REQUEST}.jruz.io"
+        nomad.hcl
+        | jq --arg id "jruz-io-pr-${CI_COMMIT_PULL_REQUEST}"
+        '.Job.ID = $id | .Job.Name = $id'
+        | nomad job run -json -
     when:
       event: pull_request
 
   - name: CLEANUP
-    image: docker:cli
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+    image: bash
     commands:
-      - docker stack rm jruz-${CI_COMMIT_PULL_REQUEST}
+      - nomad job stop jruz-io-pr-${CI_COMMIT_PULL_REQUEST}
     when:
       event: pull_request_closed
