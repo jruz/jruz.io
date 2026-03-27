@@ -7,13 +7,16 @@ claude:
     nix develop --command claude --dangerously-skip-permissions
 
 run:
-    bun vite --host
+    pnpm vite --host
+
+setup:
+    pnpm install --frozen-lockfile
 
 outdated:
-    bun outdated
+    pnpm outdated
 
 update:
-    bun run npm-check-updates -i
+    pnpm dlx npm-check-updates -i
 
 lint:
     just ci-lint
@@ -24,18 +27,18 @@ lint:
     just yaml-lint
 
 ts-lint:
-    bun run prettier --check .
-    bun run tsc --noEmit
-    bun run eslint .
+    pnpm prettier --check .
+    pnpm tsc --noEmit
+    pnpm eslint .
 
 css-lint:
-    bun stylelint "src/**/*.css"
+    pnpm stylelint "src/**/*.css"
 
 pug-lint:
-    fd -e pug -x bun pug-lint
+    fd -e pug -x pnpm pug-lint
 
 yaml-lint:
-    fd -e yaml -e yml --hidden --exclude node_modules \
+    fd -e yaml -e yml --hidden --exclude node_modules --exclude pnpm-lock.yaml \
         -x yamllint -c .yamllint.yaml
 
 nix-lint:
@@ -46,28 +49,28 @@ ci-lint:
     woodpecker-cli lint --strict .woodpecker/
 
 fmt:
-    bun run prettier --write .
-    bun run eslint . --fix
-    bun stylelint "src/**/*.css" --fix
+    pnpm prettier --write .
+    pnpm eslint . --fix
+    pnpm stylelint "src/**/*.css" --fix
 
 build:
-    bun vite build
+    pnpm vite build
 
 preview:
     just build
-    bun vite preview
+    pnpm vite preview
 
 check:
     just lint
 
 check-ci:
-    bun install --frozen-lockfile
+    just setup
     just check
     just playwright
 
 playwright *ARGS:
     #!/usr/bin/env nu
-    ^npx playwright test {{ ARGS }} --grep-invert lighthouse
+    ^pnpm exec playwright test {{ ARGS }} --grep-invert lighthouse
 
 playwright-production *ARGS:
     #!/usr/bin/env nu
@@ -76,11 +79,11 @@ playwright-production *ARGS:
 
 playwright-update-snapshots:
     #!/usr/bin/env nu
-    ^npx playwright test --update-snapshots --grep-invert lighthouse
+    ^pnpm exec playwright test --update-snapshots --grep-invert lighthouse
 
 lighthouse:
     #!/usr/bin/env nu
-    ^npx playwright test lighthouse
+    ^pnpm exec playwright test lighthouse
 
 docker-ci-build:
     docker build --file Dockerfile.ci --tag woodpecker-job:latest .

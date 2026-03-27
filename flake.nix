@@ -14,10 +14,10 @@
       {
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            bun
             deadnix
             fd
             just
+            nodePackages.pnpm
             nodejs_24
             nushell
             playwright-driver.browsers
@@ -33,7 +33,7 @@
             echo "┌──────────────────────────────┐"
             echo "│  jruz.io                     │"
             echo "├──────────────────────────────┤"
-            echo "│  bun         $(bun --version | tr -d '\n' | xargs printf '%-16s')│"
+            echo "│  pnpm        $(pnpm --version | tr -d '\n' | xargs printf '%-16s')│"
             echo "│  node        $(node --version | tr -d 'v\n' | xargs printf '%-16s')│"
             echo "│  playwright  $(printf '%-16s' '${pkgs.playwright-driver.version}')│"
             echo "└──────────────────────────────┘"

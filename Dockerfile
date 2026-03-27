@@ -3,7 +3,7 @@ ENV NIX_CONFIG="experimental-features = nix-command flakes"
 WORKDIR /app
 COPY . .
 RUN git init && git add --all
-RUN nix develop --command sh -c "bun install --frozen-lockfile && just build"
+RUN nix develop --command sh -c "just setup && just build"
 
 FROM docker.io/joseluisq/static-web-server:2-alpine
 COPY config.toml /etc/config.toml
