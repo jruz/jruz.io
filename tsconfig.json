@@ -2,12 +2,22 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "@tsconfig/strictest/tsconfig.json",
   "compilerOptions": {
+    "lib": ["ESNext", "DOM"],
     "target": "ESNext",
-    "module": "ESNext",
+    "module": "Preserve",
+    "moduleDetection": "force",
+    "allowJs": true,
     "moduleResolution": "bundler",
-    "noEmit": true,
     "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "noEmit": true
   },
-  "include": ["plugins", "src", "vite.config.ts"]
+  "include": [
+    "plugins",
+    "src",
+    "playwright",
+    "vite.config.ts",
+    "playwright.config.js",
+    "eslint.config.ts"
+  ]
 }

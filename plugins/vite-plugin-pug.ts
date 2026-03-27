@@ -7,8 +7,14 @@ export function pugPlugin(): Plugin {
   let root = "";
 
   function compilePug(pugPath: string): string {
-    const pugSrc = readFileSync(pugPath, "utf-8");
-    return compile(pugSrc, { filename: pugPath, pretty: true })();
+    try {
+      const pugSrc = readFileSync(pugPath, "utf-8");
+      return compile(pugSrc, { filename: pugPath, pretty: true })();
+    } catch (error) {
+      throw new Error(`Failed to compile pug template: ${pugPath}`, {
+        cause: error,
+      });
+    }
   }
 
   return {
@@ -20,10 +26,7 @@ export function pugPlugin(): Plugin {
       order: "pre",
       handler() {
         const pugPath = resolve(root, "index.pug");
-        if (!existsSync(pugPath)) {
-          return;
-        }
-        return compilePug(pugPath);
+        return existsSync(pugPath) ? compilePug(pugPath) : undefined;
       },
     },
     handleHotUpdate({ file, server }) {

@@ -7,18 +7,24 @@
     "regl": "2.1.1"
   },
   "devDependencies": {
-    "@playwright/test": "1.57.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.58.2",
     "@tsconfig/strictest": "2.0.8",
-    "@types/pug": "^2.0.10",
+    "@types/pug": "2.0.10",
+    "eslint": "10.1.0",
     "glsl-noise": "0.0.0",
     "glslify": "7.1.1",
+    "jiti": "2.6.1",
     "lightningcss": "1.30.2",
+    "playwright-core": "1.58.2",
     "playwright-lighthouse": "4.0.0",
+    "prettier": "3.8.1",
     "pug": "3.0.3",
     "pug-lint": "2.7.0",
     "stylelint": "16.26.1",
     "stylelint-config-standard": "39.0.1",
     "typescript": "5.9.3",
+    "typescript-eslint": "8.57.1",
     "vite": "7.3.1",
     "vite-plugin-compression": "0.5.1"
   }

@@ -13,18 +13,20 @@ outdated:
     bun outdated
 
 update:
-    bunx npm-check-updates -i
+    bun run npm-check-updates -i
 
 lint:
     just ci-lint
     just css-lint
-    just js-lint
+    just ts-lint
     just nix-lint
     just pug-lint
     just yaml-lint
 
-js-lint:
-    biome check .
+ts-lint:
+    bun run prettier --check .
+    bun run tsc --noEmit
+    bun run eslint .
 
 css-lint:
     bun stylelint "src/**/*.css"
@@ -33,7 +35,8 @@ pug-lint:
     fd -e pug -x bun pug-lint
 
 yaml-lint:
-    fd -e yaml -e yml --hidden --exclude node_modules -x yamllint -c .yamllint.yaml
+    fd -e yaml -e yml --hidden --exclude node_modules \
+        -x yamllint -c .yamllint.yaml
 
 nix-lint:
     statix check .
@@ -43,13 +46,15 @@ ci-lint:
     woodpecker-cli lint --strict .woodpecker/
 
 fmt:
-    biome format --write .
+    bun run prettier --write .
+    bun run eslint . --fix
     bun stylelint "src/**/*.css" --fix
 
 build:
     bun vite build
 
-preview: build
+preview:
+    just build
     bun vite preview
 
 check:
@@ -60,12 +65,11 @@ check-ci:
     just check
     just playwright
 
+playwright *ARGS:
+    npx playwright test {{ ARGS }} --grep-invert lighthouse
 
-playwright *args:
-    npx playwright test {{ args }} --grep-invert lighthouse
-
-playwright-production *args:
-    APP_URL=https://jruz.io just playwright {{ args }}
+playwright-production *ARGS:
+    APP_URL=https://jruz.io just playwright {{ ARGS }}
 
 playwright-update-snapshots:
     npx playwright test --update-snapshots --grep-invert lighthouse
@@ -76,12 +80,15 @@ lighthouse:
 docker-ci-build:
     docker build --file Dockerfile.ci --tag woodpecker-job:latest .
 
-docker-ci-check: docker-ci-build
-    docker run --rm --env CI=true  woodpecker-job:latest \
+docker-ci-check:
+    just docker-ci-build
+    docker run --rm --env CI=true woodpecker-job:latest \
         sh -c "nix develop --command just check-ci"
 
-docker-dist-build: build
+docker-dist-build:
+    just build
     docker build --tag jruz:latest .
 
-docker-dist-preview: docker-dist-build
+docker-dist-preview:
+    just docker-dist-build
     docker run --rm --publish 8080:8080 jruz:latest

@@ -1,6 +1,6 @@
 declare module "glslify" {
-  interface CompileOptions {
+  type CompileOptions = {
     basedir?: string;
-  }
+  };
   export function compile(src: string, options?: CompileOptions): string;
 }

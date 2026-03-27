@@ -11,23 +11,22 @@ const config = {
   cloudContrast: 0.2,
 };
 
-function getCanvas(): HTMLCanvasElement {
+function getCanvas(): HTMLCanvasElement | null {
   const canvas = document.getElementById("canvas");
-  if (!(canvas instanceof HTMLCanvasElement)) {
-    throw new Error("Canvas element not found");
-  }
-  return canvas;
+  return canvas instanceof HTMLCanvasElement ? canvas : null;
 }
 
 function getViewport(): VisualViewport {
   if (!window.visualViewport) {
-    throw new Error("visualViewport not supported");
+    throw new Error("VisualViewport is not supported");
   }
   return window.visualViewport;
 }
 
-function setupCanvas(canvas: HTMLCanvasElement): void {
-  const viewport = getViewport();
+function setupCanvas(
+  canvas: HTMLCanvasElement,
+  viewport: VisualViewport,
+): void {
   canvas.width = viewport.width * window.devicePixelRatio;
   canvas.height = viewport.height * window.devicePixelRatio;
 }
@@ -58,7 +57,12 @@ function createDrawBackground(regl: Regl): () => void {
 
 function init(): void {
   const canvas = getCanvas();
-  setupCanvas(canvas);
+  if (!canvas) {
+    return;
+  }
+
+  const viewport = getViewport();
+  setupCanvas(canvas, viewport);
 
   const regl = createRegl({
     canvas,
@@ -68,12 +72,12 @@ function init(): void {
   const drawBackground = createDrawBackground(regl);
 
   const handleResize = (): void => {
-    setupCanvas(canvas);
+    setupCanvas(canvas, viewport);
     regl.poll();
   };
 
   window.addEventListener("resize", handleResize);
-  window.visualViewport?.addEventListener("resize", handleResize);
+  viewport.addEventListener("resize", handleResize);
 
   regl.frame(() => {
     regl.clear({ color: [0, 0, 0, 1] });

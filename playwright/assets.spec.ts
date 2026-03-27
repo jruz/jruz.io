@@ -13,9 +13,11 @@ test.describe("assets - uncompressed", () => {
     await page.goto("/");
     const cssLink = page.locator('link[rel="stylesheet"]');
     const href = await cssLink.getAttribute("href");
-    expect(href).toBeTruthy();
+    if (!href) {
+      throw new Error("stylesheet link has no href");
+    }
 
-    const response = await request.get(href as string);
+    const response = await request.get(href);
     expect(response.status()).toBe(HTTP_OK);
     expect(response.headers()["content-type"]).toContain("text/css");
   });
@@ -24,9 +26,11 @@ test.describe("assets - uncompressed", () => {
     await page.goto("/");
     const script = page.locator('script[type="module"][src]');
     const src = await script.getAttribute("src");
-    expect(src).toBeTruthy();
+    if (!src) {
+      throw new Error("script tag has no src");
+    }
 
-    const response = await request.get(src as string);
+    const response = await request.get(src);
     expect(response.status()).toBe(HTTP_OK);
     expect(response.headers()["content-type"]).toContain("javascript");
   });
