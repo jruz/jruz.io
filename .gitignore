@@ -10,6 +10,7 @@ playwright/lighthouse-report/
 test-results/
 test/*.png
 
+.direnv/
 .vite/
 *.mjs
 .lsp
