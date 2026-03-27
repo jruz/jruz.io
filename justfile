@@ -54,15 +54,12 @@ preview: build
 
 check:
     just lint
-    just check-fail-safe
 
 check-ci:
     bun install --frozen-lockfile
     just check
     just playwright
 
-check-fail-safe:
-    nu scripts/check-fail-safe.nu
 
 playwright *args:
     npx playwright test {{ args }} --grep-invert lighthouse

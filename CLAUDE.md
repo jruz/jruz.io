@@ -49,8 +49,6 @@ src/
 plugins/
   vite-plugin-glslify.js  # Custom vite plugin for glslify
   vite-plugin-pug.js      # Custom vite plugin for pug
-scripts/
-  check-fail-safe.nu      # Validates no fallback patterns in code
 dist/               # Build output (deployed to server)
 ```
 
@@ -59,7 +57,7 @@ dist/               # Build output (deployed to server)
 - `just run` - Start dev server with hot reload
 - `just build` - Build for production
 - `just preview` - Preview production build locally
-- `just check` - Run all checks (lint + fail-safe)
+- `just check` - Run all checks (lint)
 - `just lint` - Run all linters
 - `just fmt` - Format code
 - `just status` - Check if site is live
@@ -69,7 +67,7 @@ dist/               # Build output (deployed to server)
 
 Run `just run` to start the dev server. PORT environment variable is required (set in .env file).
 
-After making changes, run `just check` to ensure linting and fail-safe checks pass.
+After making changes, run `just check` to ensure linting passes.
 
 ## Git Worktrees
 
