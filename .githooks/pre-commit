@@ -1,6 +1,2 @@
-#!/usr/bin/env nu
-
-if "SKIP_HOOKS" not-in $env {
-    just check
-    just playwright --grep-invert lighthouse
-}
+just check
+just playwright
