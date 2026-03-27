@@ -1,10 +1,5 @@
-import { type ConsoleMessage, expect, test } from "@playwright/test";
-
-const ignoredPatterns = ["Outdated Optimize Dep", "vite:optimizedDeps"];
-
-function isIgnorableError(text: string): boolean {
-  return ignoredPatterns.some((pattern) => text.includes(pattern));
-}
+import { expect } from "@playwright/test";
+import { test } from "../fixtures";
 
 test.describe("jruz.io", () => {
   test("page has correct title", async ({ page }) => {
@@ -48,22 +43,9 @@ test.describe("jruz.io", () => {
     await expect(page.locator("footer")).toContainText("in the eu");
   });
 
-  test("canvas renders without console errors", async ({ page }) => {
-    const errors: string[] = [];
-
-    page.on("console", (msg: ConsoleMessage) => {
-      if (msg.type() === "error" && !isIgnorableError(msg.text())) {
-        errors.push(msg.text());
-      }
-    });
-
-    page.on("pageerror", (err: Error) => {
-      errors.push(err.message);
-    });
-
+  test("canvas is visible", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#canvas")).toBeVisible();
-    expect(errors).toEqual([]);
   });
 
   test("visual snapshot", async ({ page }) => {

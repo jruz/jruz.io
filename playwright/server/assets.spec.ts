@@ -1,6 +1,15 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "../fixtures";
 
 const HTTP_OK = 200;
+
+const extractAttr = (html: string, pattern: RegExp): string => {
+  const match = html.match(pattern);
+  if (!match?.[1]) {
+    throw new Error(`No match for ${pattern.source} in HTML`);
+  }
+  return match[1];
+};
 
 test.describe("assets - uncompressed", () => {
   test("index.html is served", async ({ request }) => {
@@ -9,26 +18,21 @@ test.describe("assets - uncompressed", () => {
     expect(response.headers()["content-type"]).toContain("text/html");
   });
 
-  test("css is served", async ({ page, request }) => {
-    await page.goto("/");
-    const cssLink = page.locator('link[rel="stylesheet"]');
-    const href = await cssLink.getAttribute("href");
-    if (!href) {
-      throw new Error("stylesheet link has no href");
-    }
+  test("css is served", async ({ request }) => {
+    const html = await (await request.get("/")).text();
+    const href = extractAttr(
+      html,
+      /link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/,
+    );
 
     const response = await request.get(href);
     expect(response.status()).toBe(HTTP_OK);
     expect(response.headers()["content-type"]).toContain("text/css");
   });
 
-  test("js is served", async ({ page, request }) => {
-    await page.goto("/");
-    const script = page.locator('script[type="module"][src]');
-    const src = await script.getAttribute("src");
-    if (!src) {
-      throw new Error("script tag has no src");
-    }
+  test("js is served", async ({ request }) => {
+    const html = await (await request.get("/")).text();
+    const src = extractAttr(html, /script[^>]+type="module"[^>]+src="([^"]+)"/);
 
     const response = await request.get(src);
     expect(response.status()).toBe(HTTP_OK);
@@ -53,21 +57,20 @@ test.describe("assets - compressed", () => {
     expect(response.status()).toBe(HTTP_OK);
   });
 
-  test("css.br is served", async ({ page, request }) => {
-    await page.goto("/");
-    const cssLink = page.locator('link[rel="stylesheet"]');
-    const href = await cssLink.getAttribute("href");
-    expect(href).toBeTruthy();
+  test("css.br is served", async ({ request }) => {
+    const html = await (await request.get("/")).text();
+    const href = extractAttr(
+      html,
+      /link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/,
+    );
 
     const response = await request.get(`${href}.br`);
     expect(response.status()).toBe(HTTP_OK);
   });
 
-  test("js.br is served", async ({ page, request }) => {
-    await page.goto("/");
-    const script = page.locator('script[type="module"][src]');
-    const src = await script.getAttribute("src");
-    expect(src).toBeTruthy();
+  test("js.br is served", async ({ request }) => {
+    const html = await (await request.get("/")).text();
+    const src = extractAttr(html, /script[^>]+type="module"[^>]+src="([^"]+)"/);
 
     const response = await request.get(`${src}.br`);
     expect(response.status()).toBe(HTTP_OK);

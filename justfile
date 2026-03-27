@@ -66,16 +66,21 @@ check-ci:
     just playwright
 
 playwright *ARGS:
-    npx playwright test {{ ARGS }} --grep-invert lighthouse
+    #!/usr/bin/env nu
+    ^npx playwright test {{ ARGS }} --grep-invert lighthouse
 
 playwright-production *ARGS:
-    APP_URL=https://jruz.io just playwright {{ ARGS }}
+    #!/usr/bin/env nu
+    $env.APP_URL = "https://jruz.io"
+    ^just playwright {{ ARGS }}
 
 playwright-update-snapshots:
-    npx playwright test --update-snapshots --grep-invert lighthouse
+    #!/usr/bin/env nu
+    ^npx playwright test --update-snapshots --grep-invert lighthouse
 
 lighthouse:
-    npx playwright test lighthouse
+    #!/usr/bin/env nu
+    ^npx playwright test lighthouse
 
 docker-ci-build:
     docker build --file Dockerfile.ci --tag woodpecker-job:latest .
