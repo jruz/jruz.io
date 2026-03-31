@@ -1,76 +1,78 @@
 set dotenv-load
 
-shell:
-    nix develop --command nu
-
-claude:
-    nix develop --command claude --dangerously-skip-permissions
 
 run:
-    pnpm vite --host
+    sandbox pnpm vite --host
 
 setup:
-    pnpm install --frozen-lockfile
+    sandbox pnpm install --frozen-lockfile
 
 outdated:
-    pnpm outdated
+    sandbox pnpm outdated
 
 update:
-    pnpm dlx npm-check-updates -i
+    sandbox pnpm dlx npm-check-updates --interactive
 
-lint:
-    just ci-lint
-    just css-lint
-    just ts-lint
-    just nix-lint
-    just pug-lint
-    just yaml-lint
+check:
+    just woodpecker-check
+    just css-check
+    just ts-check
+    just nix-check
+    just pug-check
 
-ts-lint:
-    pnpm prettier --check .
-    pnpm tsc --noEmit
-    pnpm eslint .
+fix:
+    just ts-fix
+    just css-fix
+    just nix-fix
 
-css-lint:
-    pnpm stylelint "src/**/*.css"
+ts-check:
+    sandbox pnpm prettier --check .
+    sandbox pnpm tsc --noEmit
+    sandbox pnpm eslint .
 
-pug-lint:
-    fd -e pug -x pnpm pug-lint
+ts-fix:
+    sandbox pnpm prettier --write .
+    sandbox pnpm eslint . --fix
 
-yaml-lint:
-    fd -e yaml -e yml --hidden --exclude node_modules --exclude pnpm-lock.yaml \
-        -x yamllint -c .yamllint.yaml
+css-check:
+    sandbox pnpm stylelint "src/**/*.css"
 
-nix-lint:
+css-fix:
+    sandbox pnpm stylelint "src/**/*.css" --fix
+
+pug-check:
+    sandbox fd --extension pug --exec pnpm pug-lint
+
+nix-check:
+    fd --extension nix --exec nixfmt --check
     statix check .
     deadnix --fail --exclude node_modules .
 
-ci-lint:
+nix-fix:
+    fd --extension nix --exec nixfmt
+    statix fix .
+    deadnix --edit --exclude node_modules .
+
+woodpecker-check:
     woodpecker-cli lint --strict .woodpecker/
 
-fmt:
-    pnpm prettier --write .
-    pnpm eslint . --fix
-    pnpm stylelint "src/**/*.css" --fix
-
 build:
-    pnpm vite build
+    sandbox pnpm vite build
 
 preview:
     just build
-    pnpm vite preview
-
-check:
-    just lint
+    sandbox pnpm vite preview
 
 check-ci:
     just setup
     just check
     just playwright
 
+sandbox-test:
+    sandbox pnpm exec jiti scripts/sandbox-test.ts
+
 playwright *ARGS:
-    #!/usr/bin/env nu
-    ^pnpm exec playwright test {{ ARGS }} --grep-invert lighthouse
+    sandbox pnpm exec playwright test {{ARGS}} --grep-invert lighthouse
 
 playwright-production *ARGS:
     #!/usr/bin/env nu
@@ -78,12 +80,12 @@ playwright-production *ARGS:
     ^just playwright {{ ARGS }}
 
 playwright-update-snapshots:
-    #!/usr/bin/env nu
-    ^pnpm exec playwright test --update-snapshots --grep-invert lighthouse
+    sandbox pnpm exec playwright test \
+        --update-snapshots \
+        --grep-invert lighthouse
 
 lighthouse:
-    #!/usr/bin/env nu
-    ^pnpm exec playwright test lighthouse
+    sandbox pnpm exec playwright test lighthouse
 
 docker-ci-build:
     docker build --file Dockerfile.ci --tag woodpecker-job:latest .

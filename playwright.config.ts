@@ -21,7 +21,7 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
   },
   webServer: {
-    command: "just preview",
+    command: "pnpm vite build && pnpm vite preview",
     url: appUrl,
     reuseExistingServer: false,
     stdout: "pipe",
