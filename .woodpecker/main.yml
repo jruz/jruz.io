@@ -14,13 +14,13 @@ steps:
     image: bash
     commands:
       - >-
-        docker build
+        podman build
         --tag registry.jruz.io/jruz:${CI_COMMIT_SHA}
         --tag registry.jruz.io/jruz:main
         --label org.opencontainers.image.revision=${CI_COMMIT_SHA}
         .
-      - docker push registry.jruz.io/jruz:${CI_COMMIT_SHA}
-      - docker push registry.jruz.io/jruz:main
+      - podman push registry.jruz.io/jruz:${CI_COMMIT_SHA}
+      - podman push registry.jruz.io/jruz:main
 
   - name: DEPLOY
     image: bash

@@ -14,11 +14,11 @@ steps:
     image: bash
     commands:
       - >-
-        docker build
+        podman build
         --tag registry.jruz.io/jruz:${CI_COMMIT_SHA}
         --label org.opencontainers.image.revision=${CI_COMMIT_SHA}
         .
-      - docker push registry.jruz.io/jruz:${CI_COMMIT_SHA}
+      - podman push registry.jruz.io/jruz:${CI_COMMIT_SHA}
     when:
       event: pull_request
 

@@ -5,6 +5,7 @@ PLAN.md
 build/
 dist/*
 !dist/.gitkeep
+.pnpm-store/
 node_modules/
 playwright/lighthouse-report/
 test-results/
