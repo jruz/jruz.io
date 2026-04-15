@@ -20,13 +20,6 @@ export default defineConfig({
     timeout: 2_000,
     toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
   },
-  webServer: {
-    command: "pnpm vite build && pnpm vite preview",
-    url: appUrl,
-    reuseExistingServer: false,
-    stdout: "pipe",
-    stderr: "pipe",
-  },
   use: {
     baseURL: appUrl,
     actionTimeout: 2_000,

@@ -1,0 +1,25 @@
+runtime: podman
+
+processes:
+  app:
+    docker:
+      build: .
+    env:
+      REVISION: test
+    health:
+      command: "wget --no-verbose --tries=1 --spider http://localhost:8080/health.html"
+      interval_secs: 2
+      timeout_secs: 30
+
+  playwright:
+    docker:
+      build: .
+      dockerfile: Dockerfile.playwright
+      volumes:
+        - "./playwright/screenshots:/app/playwright/screenshots"
+        - "./test-results:/app/test-results"
+    exec: ["sh", "-c", "pnpm exec playwright test $PLAYWRIGHT_ARGS"]
+    env:
+      APP_URL: "http://app:8080"
+      PLAYWRIGHT_ARGS: "${PLAYWRIGHT_ARGS}"
+    depends_on: [app]
