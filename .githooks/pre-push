@@ -1,4 +1,2 @@
-#!/usr/bin/env bash
-[[ -n "$SKIP_HOOKS" ]] && exit 0
 just check
 just playwright
