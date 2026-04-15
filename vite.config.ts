@@ -41,6 +41,7 @@ export default defineConfig({
     cssMinify: "lightningcss",
     outDir: "../dist",
     emptyOutDir: true,
+    sourcemap: true,
   },
   css: {
     transformer: "lightningcss",
