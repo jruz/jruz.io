@@ -29,6 +29,7 @@ export default defineConfig({
   projects: [
     {
       name: "mobile",
+      testIgnore: "**/lighthouse.spec.ts",
       use: {
         browserName: "chromium",
         viewport: { width: 390, height: 844 },
@@ -36,6 +37,7 @@ export default defineConfig({
     },
     {
       name: "desktop",
+      testIgnore: "**/lighthouse.spec.ts",
       use: {
         browserName: "chromium",
         viewport: { width: 1440, height: 900 },
@@ -43,6 +45,7 @@ export default defineConfig({
     },
     {
       name: "lighthouse",
+      testMatch: "**/lighthouse.spec.ts",
       timeout: 60_000,
       use: {
         browserName: "chromium",

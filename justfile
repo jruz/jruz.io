@@ -73,19 +73,19 @@ sandbox-test:
     sandbox pnpm exec jiti scripts/sandbox-test.ts
 
 playwright *ARGS:
-    PLAYWRIGHT_ARGS="{{ARGS}} --grep-invert lighthouse" \
+    PLAYWRIGHT_ARGS="{{ARGS}} --project mobile --project desktop" \
         compose run \
         --config compose.playwright.yaml \
         --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
 
 playwright-update-snapshots:
-    PLAYWRIGHT_ARGS="--update-snapshots --grep-invert lighthouse" \
+    PLAYWRIGHT_ARGS="--update-snapshots --project mobile --project desktop" \
         compose run \
         --config compose.playwright.yaml \
         --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
 
 lighthouse:
-    PLAYWRIGHT_ARGS="--grep lighthouse" \
+    PLAYWRIGHT_ARGS="--project lighthouse" \
         compose run \
         --config compose.playwright.yaml \
         --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
