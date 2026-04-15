@@ -4,7 +4,8 @@ import { basename, dirname, join } from "path";
 import { log } from "./log";
 
 const home = homedir();
-const projectDir = dirname(dirname(import.meta.filename));
+const scriptsDir = dirname(import.meta.filename);
+const projectDir = dirname(scriptsDir);
 const projectName = basename(projectDir);
 const projectsDir = dirname(projectDir);
 
@@ -48,8 +49,9 @@ const blockedPaths = [
   "/mnt/backup",
 ];
 
+const sshDir = join(home, ".ssh");
 const results = [
-  checkDirAllowlist(join(home, ".ssh"), ["known_hosts"]),
+  checkDirAllowlist(sshDir, ["known_hosts"]),
   checkDirAllowlist(projectsDir, [projectName]),
   ...blockedPaths.map(checkBlocked),
 ];

@@ -1,9 +1,18 @@
-FROM nixos/nix:2.33.1 AS builder
-ENV NIX_CONFIG="experimental-features = nix-command flakes"
-WORKDIR /app
-COPY . .
-RUN git init && git add --all
-RUN nix develop --command sh -c "just setup && just build"
+FROM registry.jruz.io/node:24.14.1-1 AS builder
+
+COPY package.json pnpm-lock.yaml ./
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile
+
+COPY src/ src/
+COPY plugins/ plugins/
+COPY vite.config.ts tsconfig.json ./
+
+ARG REVISION
+ARG APP_URL
+ENV APP_URL=${APP_URL}
+ENV REVISION=${REVISION}
+RUN pnpm vite build
 
 FROM docker.io/joseluisq/static-web-server:2-alpine
 COPY config.toml /etc/config.toml

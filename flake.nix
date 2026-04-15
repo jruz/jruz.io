@@ -4,17 +4,32 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     flake-utils.url = "github:numtide/flake-utils";
+    compose.url = "git+https://codeberg.org/jruz/compose.git?ref=refs/tags/v0.5.2";
   };
 
   outputs =
-    { nixpkgs, flake-utils, ... }:
+    {
+      nixpkgs,
+      flake-utils,
+      compose,
+      ...
+    }:
     flake-utils.lib.eachDefaultSystem (
       system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        chromiumBrowsers = pkgs.playwright-driver.passthru.browsers-chromium;
+        composePackage = compose.packages.${system}.default;
+
+        nodejs = pkgs.nodejs_24.overrideAttrs {
+          version = "24.14.1";
+          src = pkgs.fetchurl {
+            url = "https://nodejs.org/dist/v24.14.1/node-v24.14.1.tar.xz";
+            hash = "sha256-eCJQdxPyAs8qVRiZ0lAllkP0d7ZxcG20Iab7VcSqCZE=";
+          };
+        };
 
         commonPackages = with pkgs; [
+          composePackage
           deadnix
           fd
           git
@@ -22,13 +37,14 @@
           nixfmt
           nushell
           ripgrep
+          sops
           statix
           woodpecker-cli
         ];
 
-        sandboxPackages = with pkgs; [
+        sandboxPackages = [
           nodejs
-          nodePackages.pnpm
+          pkgs.nodePackages.pnpm
         ];
 
         sandboxPath = pkgs.lib.makeBinPath (
@@ -63,14 +79,12 @@
             --setenv HOME "$HOME"
             --setenv TERM "''${TERM:-xterm}"
             --setenv npm_config_store_dir "$HOME/.local/share/pnpm/store"
+            --ro-bind-try /etc/ssl /etc/ssl
+            --ro-bind-try /etc/static /etc/static
+            --ro-bind-try /run/current-system/sw /run/current-system/sw
+            --ro-bind-try "$HOME/.gitconfig" "$HOME/.gitconfig"
+            --ro-bind-try "$HOME/.ssh/known_hosts" "$HOME/.ssh/known_hosts"
           )
-
-          [[ -d /etc/ssl ]] && ARGS+=(--ro-bind /etc/ssl /etc/ssl)
-          [[ -d /etc/static ]] && ARGS+=(--ro-bind /etc/static /etc/static)
-          [[ -d /run/current-system/sw ]] && ARGS+=(--ro-bind /run/current-system/sw /run/current-system/sw)
-
-          [[ -f "$HOME/.gitconfig" ]] && ARGS+=(--ro-bind "$HOME/.gitconfig" "$HOME/.gitconfig")
-          [[ -f "$HOME/.ssh/known_hosts" ]] && ARGS+=(--ro-bind "$HOME/.ssh/known_hosts" "$HOME/.ssh/known_hosts")
 
           mkdir -p "$HOME/.local/share/pnpm"
           ARGS+=(--bind "$HOME/.local/share/pnpm" "$HOME/.local/share/pnpm")
@@ -82,7 +96,16 @@
       {
         devShells.default = pkgs.mkShell {
           buildInputs = commonPackages ++ [ sandbox ];
-          PLAYWRIGHT_BROWSERS_PATH = "${chromiumBrowsers}";
+
+          shellHook = ''
+            echo ""
+            echo "  jruz.io"
+            echo "  ───────────────────────────"
+            echo "  node         ${nodejs.version} (sandbox)"
+            echo "  pnpm         ${pkgs.nodePackages.pnpm.version} (sandbox)"
+            echo "  compose      ${composePackage.version}"
+            echo ""
+          '';
         };
       }
     );
