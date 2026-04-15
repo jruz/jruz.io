@@ -10,6 +10,8 @@ html.page(lang="en")
     link(rel="apple-touch-icon" href="/apple-touch-icon.png")
     link(rel="manifest" href="/site.webmanifest")
     meta(name="theme-color" content="#000000")
+    if revision
+      meta(name="revision" content=revision)
     link(rel="stylesheet" href="./style.css")
   body.page
     canvas.page__canvas#canvas

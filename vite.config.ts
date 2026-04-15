@@ -3,7 +3,6 @@ import { defineConfig } from "vite";
 import compression from "vite-plugin-compression";
 import { glslifyPlugin } from "./plugins/vite-plugin-glslify.ts";
 import { pugPlugin } from "./plugins/vite-plugin-pug.ts";
-import { revisionPlugin } from "./plugins/vite-plugin-revision.ts";
 import { stripCrossoriginPlugin } from "./plugins/vite-plugin-strip-crossorigin.ts";
 
 const appUrl = process.env["APP_URL"];
@@ -16,7 +15,6 @@ export default defineConfig({
   root: "src",
   publicDir: "static",
   plugins: [
-    revisionPlugin(),
     glslifyPlugin(),
     pugPlugin(),
     stripCrossoriginPlugin(),
