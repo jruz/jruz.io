@@ -1,11 +1,12 @@
 set dotenv-load
 
+setup:
+    just sops-decrypt-dev
+    sandbox pnpm install --frozen-lockfile
+    just dotenv-show
 
 run:
     sandbox pnpm vite --host
-
-setup:
-    sandbox pnpm install --frozen-lockfile
 
 outdated:
     sandbox pnpm outdated
@@ -72,33 +73,63 @@ sandbox-test:
     sandbox pnpm exec jiti scripts/sandbox-test.ts
 
 playwright *ARGS:
-    sandbox pnpm exec playwright test {{ARGS}} --grep-invert lighthouse
-
-playwright-production *ARGS:
-    #!/usr/bin/env nu
-    $env.APP_URL = "https://jruz.io"
-    ^just playwright {{ ARGS }}
+    PLAYWRIGHT_ARGS="{{ARGS}} --grep-invert lighthouse" \
+        compose run \
+        --config compose.playwright.yaml \
+        --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
 
 playwright-update-snapshots:
-    sandbox pnpm exec playwright test \
-        --update-snapshots \
-        --grep-invert lighthouse
+    PLAYWRIGHT_ARGS="--update-snapshots --grep-invert lighthouse" \
+        compose run \
+        --config compose.playwright.yaml \
+        --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
 
 lighthouse:
-    sandbox pnpm exec playwright test lighthouse
+    PLAYWRIGHT_ARGS="--grep lighthouse" \
+        compose run \
+        --config compose.playwright.yaml \
+        --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
 
-docker-ci-build:
-    docker build --file Dockerfile.ci --tag woodpecker-job:latest .
+# ---------------- DOTENV
 
-docker-ci-check:
-    just docker-ci-build
-    docker run --rm --env CI=true woodpecker-job:latest \
+dotenv-show:
+    sandbox pnpm exec jiti scripts/dotenv-show.ts
+
+# ---------------- SOPS
+
+sops-encrypt ENV:
+    sops --encrypt --in-place .env.{{ENV}}.yaml
+
+sops-edit ENV:
+    sops .env.{{ENV}}.yaml
+
+sops-decrypt-dev:
+    sops --decrypt --output-type dotenv --output .env .env.dev.yaml
+
+sops-set ENV KEY VALUE:
+    sops set .env.{{ENV}}.yaml '["{{KEY}}"]' '"{{VALUE}}"'
+    sops --ignore-mac --rotate --in-place .env.{{ENV}}.yaml
+
+sops-set-secret ENV KEY:
+    sandbox pnpm exec jiti scripts/sops-set-secret.ts {{ENV}} {{KEY}}
+
+sops-unset ENV KEY:
+    sops unset .env.{{ENV}}.yaml '["{{KEY}}"]'
+
+# ---------------- PODMAN
+
+podman-ci-build:
+    podman build --file Dockerfile.ci --tag woodpecker-job:latest .
+
+podman-ci-check:
+    just podman-ci-build
+    podman run --rm --env CI=true woodpecker-job:latest \
         sh -c "nix develop --command just check-ci"
 
-docker-dist-build:
+podman-dist-build:
     just build
-    docker build --tag jruz:latest .
+    podman build --tag jruz:latest .
 
-docker-dist-preview:
-    just docker-dist-build
-    docker run --rm --publish 8080:8080 jruz:latest
+podman-dist-preview:
+    just podman-dist-build
+    podman run --rm --publish 8080:8080 jruz:latest
