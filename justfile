@@ -84,11 +84,8 @@ playwright-update-snapshots:
         --config compose.playwright.yaml \
         --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
 
-lighthouse:
-    PLAYWRIGHT_ARGS="--project lighthouse" \
-        compose run \
-        --config compose.playwright.yaml \
-        --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
+lighthouse-api URL="https://jruz.io":
+    sandbox pnpm exec jiti scripts/lighthouse-api.ts {{ URL }}
 
 # ---------------- DOTENV
 

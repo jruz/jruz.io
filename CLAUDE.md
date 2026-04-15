@@ -80,4 +80,5 @@ Worktrees live in parent directory with prefix: `feat-`, `bugs-`, `refa-`, `deps
 ## Testing
 
 - Run `just playwright` to execute E2E tests
+- Run `just lighthouse-api` to run Lighthouse via Google PageSpeed Insights API
 - Use `Skill(chrome)` to debug UI issues in a real browser
