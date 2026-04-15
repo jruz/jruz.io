@@ -20,6 +20,16 @@ test.describe("assets - uncompressed", () => {
     expect(contentType).toContain("text/html");
   });
 
+  test("revision meta tag is present", async ({ request }) => {
+    const response = await request.get("/");
+    const html = await response.text();
+    const revision = extractAttr(
+      html,
+      /meta[^>]+name="revision"[^>]+content="([^"]+)"/,
+    );
+    expect(revision).toBeTruthy();
+  });
+
   test("css is served", async ({ request }) => {
     const index = await request.get("/");
     const html = await index.text();
