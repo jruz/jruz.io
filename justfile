@@ -45,7 +45,8 @@ pug-check:
     sandbox fd --extension pug --exec pnpm pug-lint
 
 nix-check:
-    fd --extension nix --exec nixfmt --check
+    fd --extension nix \
+        --exec nixfmt --check
     statix check .
     deadnix --fail --exclude node_modules .
 
@@ -127,11 +128,16 @@ sops-edit ENV:
     sops .env.{{ENV}}.yaml
 
 sops-decrypt-dev:
-    sops --decrypt --output-type dotenv --output .env .env.dev.yaml
+    sops --decrypt \
+        --output-type dotenv \
+        --output .env \
+        .env.dev.yaml
 
 sops-set ENV KEY VALUE:
     sops set .env.{{ENV}}.yaml '["{{KEY}}"]' '"{{VALUE}}"'
-    sops --ignore-mac --rotate --in-place .env.{{ENV}}.yaml
+    sops --ignore-mac \
+        --rotate \
+        --in-place .env.{{ENV}}.yaml
 
 sops-set-secret ENV KEY:
     sandbox pnpm exec jiti scripts/sops-set-secret.ts {{ENV}} {{KEY}}
