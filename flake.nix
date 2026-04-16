@@ -40,6 +40,7 @@
           sops
           statix
           woodpecker-cli
+          xvfb-run
         ];
 
         sandboxPackages = [
@@ -98,6 +99,7 @@
           buildInputs = commonPackages ++ [ sandbox ];
 
           shellHook = ''
+            export CHROME_PATH="${pkgs.chromium}/bin/chromium"
             echo ""
             echo "  jruz.io"
             echo "  ───────────────────────────"

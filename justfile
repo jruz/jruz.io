@@ -84,6 +84,32 @@ playwright-update-snapshots:
         --config compose.playwright.yaml \
         --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
 
+lighthouse URL="https://jruz.io":
+    #!/usr/bin/env nu
+    let chrome_flags = "--no-sandbox"
+    print "Running lighthouse (mobile) for {{ URL }}..."
+    (^xvfb-run --auto-servernum -- sandbox pnpm exec lighthouse {{ URL }}
+        $"--chrome-flags=($chrome_flags)"
+        --output=json,html
+        --output-path=./lighthouse-results/mobile.json
+        --throttling-method=simulate
+        --no-enable-error-reporting
+        --quiet)
+    print "Running lighthouse (desktop) for {{ URL }}..."
+    (^xvfb-run --auto-servernum -- sandbox pnpm exec lighthouse {{ URL }}
+        $"--chrome-flags=($chrome_flags)"
+        --preset=desktop
+        --output=json,html
+        --output-path=./lighthouse-results/desktop.json
+        --throttling-method=simulate
+        --no-enable-error-reporting
+        --quiet)
+    print ""
+    (^sandbox pnpm exec jiti
+        scripts/lighthouse-report.ts
+        ./lighthouse-results/mobile.report.json
+        ./lighthouse-results/desktop.report.json)
+
 lighthouse-api URL="https://jruz.io":
     sandbox pnpm exec jiti scripts/lighthouse-api.ts {{ URL }}
 

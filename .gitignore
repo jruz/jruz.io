@@ -9,6 +9,7 @@ dist/*
 .pnpm-store/
 node_modules/
 playwright/lighthouse-report/
+lighthouse-results/
 test-results/
 test/*.png
 
