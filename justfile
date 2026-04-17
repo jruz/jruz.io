@@ -69,12 +69,14 @@ sandbox-test:
     sandbox pnpm exec jiti scripts/sandbox-test.ts
 
 playwright *ARGS:
+    mkdir -p test-results
     PLAYWRIGHT_ARGS="{{ARGS}} --project mobile --project desktop" \
         compose run \
         --config compose.playwright.yaml \
         --env-file <(sops decrypt --output-type dotenv .env.test.yaml)
 
 playwright-update-snapshots:
+    mkdir -p test-results
     PLAYWRIGHT_ARGS="--update-snapshots --project mobile --project desktop" \
         compose run \
         --config compose.playwright.yaml \
