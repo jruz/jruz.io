@@ -7,6 +7,9 @@ when:
 steps:
   - name: CHECK
     image: bash
+    environment:
+      SOPS_AGE_KEY:
+        from_secret: SOPS_AGE_KEY
     commands:
       - nix develop --command just check-ci
 
