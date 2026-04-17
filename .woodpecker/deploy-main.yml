@@ -1,0 +1,27 @@
+depends_on:
+  - check
+  - playwright
+  - build-main
+
+when:
+  - event: push
+    branch: main
+  - event: manual
+    branch: main
+
+steps:
+  - name: PUSH
+    image: bash
+    commands:
+      - podman push registry.jruz.io/jruz:${CI_COMMIT_SHA}
+      - podman push registry.jruz.io/jruz:main
+
+  - name: DEPLOY
+    image: bash
+    commands:
+      - >-
+        nomad job run
+        -var="tag=${CI_COMMIT_SHA}"
+        -var="name=jruz-io"
+        -var="domain=jruz.io"
+        nomad.hcl

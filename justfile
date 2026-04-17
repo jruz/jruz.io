@@ -65,11 +65,6 @@ preview:
     just build
     sandbox pnpm vite preview
 
-check-ci:
-    just setup
-    just check
-    just playwright
-
 sandbox-test:
     sandbox pnpm exec jiti scripts/sandbox-test.ts
 

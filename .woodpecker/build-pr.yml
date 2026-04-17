@@ -1,0 +1,14 @@
+when:
+  - event: pull_request
+
+steps:
+  - name: BUILD
+    image: bash
+    commands:
+      - >-
+        podman build
+        --build-arg APP_URL=http://0.0.0.0:8080
+        --build-arg REVISION=$(echo ${CI_COMMIT_SHA} | cut -c1-7)
+        --tag registry.jruz.io/jruz:${CI_COMMIT_SHA}
+        --label org.opencontainers.image.revision=${CI_COMMIT_SHA}
+        .
