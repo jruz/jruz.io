@@ -9,8 +9,8 @@ COPY plugins/ plugins/
 COPY vite.config.ts tsconfig.json ./
 
 ARG REVISION
-ARG APP_URL
-ENV APP_URL=${APP_URL}
+ARG APP_PORT
+ENV APP_PORT=${APP_PORT}
 ENV REVISION=${REVISION}
 RUN pnpm vite build
 

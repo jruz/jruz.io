@@ -142,14 +142,6 @@ sops-unset ENV KEY:
 
 # ---------------- PODMAN
 
-podman-ci-build:
-    podman build --file Dockerfile.ci --tag woodpecker-job:latest .
-
-podman-ci-check:
-    just podman-ci-build
-    podman run --rm --env CI=true woodpecker-job:latest \
-        sh -c "nix develop --command just check-ci"
-
 podman-dist-build:
     just build
     podman build --tag jruz:latest .

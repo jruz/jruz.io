@@ -5,11 +5,11 @@ import { glslifyPlugin } from "./plugins/vite-plugin-glslify.ts";
 import { pugPlugin } from "./plugins/vite-plugin-pug.ts";
 import { stripCrossoriginPlugin } from "./plugins/vite-plugin-strip-crossorigin.ts";
 
-const appUrl = process.env["APP_URL"];
-if (!appUrl) {
-  throw new Error("APP_URL is required");
+const appPort = process.env["APP_PORT"];
+if (!appPort) {
+  throw new Error("APP_PORT is required");
 }
-const port = Number(new URL(appUrl).port);
+const port = Number(appPort);
 
 export default defineConfig({
   root: "src",

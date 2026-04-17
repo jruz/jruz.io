@@ -1,10 +1,15 @@
 import process from "node:process";
 import { defineConfig } from "@playwright/test";
 
-const appUrl = process.env["APP_URL"];
-if (!appUrl) {
-  throw new Error("APP_URL is required");
+const appHostname = process.env["APP_HOSTNAME"];
+if (!appHostname) {
+  throw new Error("APP_HOSTNAME is required");
 }
+const appPort = process.env["APP_PORT"];
+if (!appPort) {
+  throw new Error("APP_PORT is required");
+}
+const appUrl = `http://${appHostname}:${appPort}`;
 
 export default defineConfig({
   testDir: "./playwright",
