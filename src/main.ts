@@ -1,7 +1,4 @@
 import type { DefaultContext, Regl } from "regl";
-import createRegl from "regl";
-import { shader as frag } from "./shaders/background.frag";
-import { shader as vert } from "./shaders/background.vert";
 
 const config = {
   backgroundColor: [0.1364, 0.31, 0.4211],
@@ -10,6 +7,13 @@ const config = {
   cloudDriftSpeed: 0.1,
   cloudContrast: 0.2,
 };
+
+function supportsWebGL(): boolean {
+  const canvas = document.createElement("canvas");
+  const gl =
+    canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+  return gl !== null;
+}
 
 function getCanvas(): HTMLCanvasElement | null {
   const canvas = document.getElementById("canvas");
@@ -31,7 +35,11 @@ function setupCanvas(
   canvas.height = viewport.height * window.devicePixelRatio;
 }
 
-function createDrawBackground(regl: Regl): () => void {
+function createDrawBackground(
+  regl: Regl,
+  vert: string,
+  frag: string,
+): () => void {
   return regl({
     vert,
     frag,
@@ -55,11 +63,22 @@ function createDrawBackground(regl: Regl): () => void {
   });
 }
 
-function init(): void {
+async function init(): Promise<void> {
   const canvas = getCanvas();
   if (!canvas) {
     return;
   }
+
+  if (!supportsWebGL()) {
+    return;
+  }
+
+  const [{ default: createRegl }, { shader: vert }, { shader: frag }] =
+    await Promise.all([
+      import("regl"),
+      import("./shaders/background.vert"),
+      import("./shaders/background.frag"),
+    ]);
 
   const viewport = getViewport();
   setupCanvas(canvas, viewport);
@@ -69,7 +88,7 @@ function init(): void {
     attributes: { antialias: true, alpha: false },
   });
 
-  const drawBackground = createDrawBackground(regl);
+  const drawBackground = createDrawBackground(regl, vert, frag);
 
   const handleResize = (): void => {
     setupCanvas(canvas, viewport);
@@ -79,10 +98,22 @@ function init(): void {
   window.addEventListener("resize", handleResize);
   viewport.addEventListener("resize", handleResize);
 
-  regl.frame(() => {
+  let frameHandle = regl.frame(() => {
     regl.clear({ color: [0, 0, 0, 1] });
     drawBackground();
   });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      frameHandle.cancel();
+    } else {
+      regl.poll();
+      frameHandle = regl.frame(() => {
+        regl.clear({ color: [0, 0, 0, 1] });
+        drawBackground();
+      });
+    }
+  });
 }
 
-init();
+void init();

@@ -2,6 +2,7 @@ import process from "node:process";
 import { defineConfig } from "vite";
 import compression from "vite-plugin-compression";
 import { glslifyPlugin } from "./plugins/vite-plugin-glslify.ts";
+import { inlineCssPlugin } from "./plugins/vite-plugin-inline-css.ts";
 import { pugPlugin } from "./plugins/vite-plugin-pug.ts";
 import { stripCrossoriginPlugin } from "./plugins/vite-plugin-strip-crossorigin.ts";
 
@@ -18,6 +19,7 @@ export default defineConfig({
     glslifyPlugin(),
     pugPlugin(),
     stripCrossoriginPlugin(),
+    inlineCssPlugin(),
     compression({
       algorithm: "gzip",
       filter: /\.(css|html|js|json|mjs|svg|txt|webmanifest|xml)$/i,

@@ -30,19 +30,10 @@ test.describe("assets - uncompressed", () => {
     expect(revision).toBeTruthy();
   });
 
-  test("css is served", async ({ request }) => {
+  test("css is inlined", async ({ request }) => {
     const index = await request.get("/");
     const html = await index.text();
-    const href = extractAttr(
-      html,
-      /link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/,
-    );
-
-    const response = await request.get(href);
-    const status = response.status();
-    const contentType = response.headers()["content-type"];
-    expect(status).toBe(HTTP_OK);
-    expect(contentType).toContain("text/css");
+    expect(html).toMatch(/<style>[^<]+<\/style>/);
   });
 
   test("js is served", async ({ request }) => {
@@ -79,17 +70,12 @@ test.describe("assets - compressed", () => {
     expect(status).toBe(HTTP_OK);
   });
 
-  test("css.br is served", async ({ request }) => {
-    const index = await request.get("/");
-    const html = await index.text();
-    const href = extractAttr(
-      html,
-      /link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/,
-    );
-
-    const response = await request.get(`${href}.br`);
-    const status = response.status();
-    expect(status).toBe(HTTP_OK);
+  test("css is inlined in html.br", async ({ request }) => {
+    const response = await request.get("/", {
+      headers: { "Accept-Encoding": "br" },
+    });
+    const html = await response.text();
+    expect(html).toMatch(/<style>[^<]+<\/style>/);
   });
 
   test("js.br is served", async ({ request }) => {
