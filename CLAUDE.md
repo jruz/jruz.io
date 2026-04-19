@@ -25,7 +25,7 @@ URLs:
 
 - `jruz.io` - main site
 - `www.jruz.io` - redirects to apex
-- `www-{number}.jruz.io` - PR preview deployments
+- `jruz-pr-{number}.jruz.io` - PR preview deployments
 
 ## Code Style
 

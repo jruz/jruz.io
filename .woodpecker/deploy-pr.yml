@@ -5,15 +5,12 @@ depends_on:
 
 when:
   - event: pull_request
-  - event: pull_request_closed
 
 steps:
   - name: PUSH
     image: bash
     commands:
       - podman push registry.jruz.io/jruz:${CI_COMMIT_SHA}
-    when:
-      event: pull_request
 
   - name: DEPLOY
     image: bash
@@ -22,17 +19,8 @@ steps:
         nomad job run -output
         -var="tag=${CI_COMMIT_SHA}"
         -var="name=jruz-io-pr-${CI_COMMIT_PULL_REQUEST}"
-        -var="domain=jruz-${CI_COMMIT_PULL_REQUEST}.jruz.io"
+        -var="domain=jruz-pr-${CI_COMMIT_PULL_REQUEST}.jruz.io"
         nomad.hcl
         | jq --arg id "jruz-io-pr-${CI_COMMIT_PULL_REQUEST}"
         '.Job.ID = $id | .Job.Name = $id'
         | nomad job run -json -
-    when:
-      event: pull_request
-
-  - name: CLEANUP
-    image: bash
-    commands:
-      - nomad job stop jruz-io-pr-${CI_COMMIT_PULL_REQUEST}
-    when:
-      event: pull_request_closed
