@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     compose.url = "git+https://codeberg.org/jruz/compose.git?ref=refs/tags/v0.5.2";
   };
@@ -10,6 +11,7 @@
   outputs =
     {
       nixpkgs,
+      nixpkgs-unstable,
       flake-utils,
       compose,
       ...
@@ -18,7 +20,9 @@
       system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
+        unstablePkgs = nixpkgs-unstable.legacyPackages.${system};
         composePackage = compose.packages.${system}.default;
+        pnpmPackage = pkgs.nodePackages.pnpm.override { nodejs = pkgs.nodejs_24; };
 
         commonPackages = with pkgs; [
           composePackage
@@ -31,13 +35,13 @@
           ripgrep
           sops
           statix
-          woodpecker-cli
+          unstablePkgs.woodpecker-cli
           xvfb-run
         ];
 
         sandboxPackages = [
           pkgs.nodejs_24
-          pkgs.nodePackages.pnpm
+          pnpmPackage
         ];
 
         sandboxPath = pkgs.lib.makeBinPath (
@@ -96,7 +100,7 @@
             echo "  jruz.io"
             echo "  ───────────────────────────"
             echo "  node         ${pkgs.nodejs_24.version} (sandbox)"
-            echo "  pnpm         ${pkgs.nodePackages.pnpm.version} (sandbox)"
+            echo "  pnpm         ${pnpmPackage.version} (sandbox)"
             echo "  compose      ${composePackage.version}"
             echo ""
           '';
