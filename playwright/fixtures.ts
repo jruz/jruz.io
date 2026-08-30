@@ -11,12 +11,16 @@ export const test = base.extend<ConsoleFixtures>({
 
       page.on("pageerror", (error: Error) => errors.push(error.message));
       page.on("console", (msg) => {
-        if (msg.type() === "error") errors.push(msg.text());
+        if (msg.type() === "error") {
+          const message = msg.text();
+          errors.push(message);
+        }
       });
 
       await use(errors);
 
-      expect(errors, `Console errors:\n${errors.join("\n")}`).toHaveLength(0);
+      const errorDetails = errors.join("\n");
+      expect(errors, `Console errors:\n${errorDetails}`).toHaveLength(0);
     },
     { auto: true },
   ],
