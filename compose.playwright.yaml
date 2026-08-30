@@ -1,7 +1,7 @@
 runtime: podman
 
 processes:
-  app:
+  web:
     docker:
       build: .
     health:
@@ -18,5 +18,6 @@ processes:
         - "./test-results:/app/test-results"
     exec: ["sh", "-c", "pnpm exec playwright test $PLAYWRIGHT_ARGS"]
     env:
+      APP_HOSTNAME: "web"
       PLAYWRIGHT_ARGS: "${PLAYWRIGHT_ARGS}"
-    depends_on: [app]
+    depends_on: [web]
