@@ -1,4 +1,4 @@
-FROM registry.jruz.io/playwright:1.58.2-2
+FROM registry.jruz.io/playwright:1.62.1-24.18.0
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \

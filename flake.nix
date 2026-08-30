@@ -20,14 +20,6 @@
         pkgs = nixpkgs.legacyPackages.${system};
         composePackage = compose.packages.${system}.default;
 
-        nodejs = pkgs.nodejs_24.overrideAttrs {
-          version = "24.14.1";
-          src = pkgs.fetchurl {
-            url = "https://nodejs.org/dist/v24.14.1/node-v24.14.1.tar.xz";
-            hash = "sha256-eCJQdxPyAs8qVRiZ0lAllkP0d7ZxcG20Iab7VcSqCZE=";
-          };
-        };
-
         commonPackages = with pkgs; [
           composePackage
           deadnix
@@ -44,7 +36,7 @@
         ];
 
         sandboxPackages = [
-          nodejs
+          pkgs.nodejs_24
           pkgs.nodePackages.pnpm
         ];
 
@@ -103,7 +95,7 @@
             echo ""
             echo "  jruz.io"
             echo "  ───────────────────────────"
-            echo "  node         ${nodejs.version} (sandbox)"
+            echo "  node         ${pkgs.nodejs_24.version} (sandbox)"
             echo "  pnpm         ${pkgs.nodePackages.pnpm.version} (sandbox)"
             echo "  compose      ${composePackage.version}"
             echo ""

@@ -1,4 +1,4 @@
-FROM registry.jruz.io/node:24.14.1-1 AS builder
+FROM registry.jruz.io/node:24.18.0-10.28.0 AS builder
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
