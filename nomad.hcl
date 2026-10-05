@@ -17,6 +17,10 @@ job "jruz-io" {
   group "app" {
     count = 1
 
+    ephemeral_disk {
+      size = 50
+    }
+
     network {
       mode = "bridge"
       port "http" {
@@ -45,6 +49,11 @@ job "jruz-io" {
 
     task "app" {
       driver = "docker"
+
+      logs {
+        max_files     = 2
+        max_file_size = 10
+      }
 
       config {
         image = "registry.jruz.io/jruz:${var.tag}"
