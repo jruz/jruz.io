@@ -32,4 +32,4 @@ settings:
     network: false
     security: false
     volumes: false
-  visibility: public
+  visibility: private
