@@ -3,16 +3,16 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
-  "packageManager": "pnpm@10.28.0",
+  "packageManager": "pnpm@11.27.0",
   "engines": {
-    "node": "24.18.0"
+    "node": "24.21.0"
   },
   "dependencies": {
     "regl": "2.1.1"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.62.1",
+    "@playwright/test": "1.64.0",
     "@tsconfig/strictest": "2.0.8",
     "@types/pug": "2.0.10",
     "cli-table3": "0.6.5",
@@ -23,7 +23,7 @@
     "lighthouse": "13.1.0",
     "lightningcss": "1.30.2",
     "picocolors": "1.1.1",
-    "playwright-core": "1.62.1",
+    "playwright-core": "1.64.0",
     "playwright-lighthouse": "4.0.0",
     "prettier": "3.8.1",
     "pug": "3.0.3",
