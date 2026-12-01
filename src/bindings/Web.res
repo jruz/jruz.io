@@ -3,6 +3,7 @@ type document
 type element
 type canvas
 type visualViewport
+type mediaQueryList
 
 @val external window: window = "window"
 @val external document: document = "document"
@@ -10,6 +11,8 @@ type visualViewport
 @get external devicePixelRatio: window => float = "devicePixelRatio"
 @get @return(nullable)
 external visualViewport: window => option<visualViewport> = "visualViewport"
+@send external matchMedia: (window, string) => mediaQueryList = "matchMedia"
+@get external matches: mediaQueryList => bool = "matches"
 @send
 external onWindowResize: (window, @as("resize") _, unit => unit) => unit = "addEventListener"
 
