@@ -1,6 +1,6 @@
 # jruz.io
 
-Personal static website deployed to Hetzner VPS.
+Personal static website deployed to Nomad on OVH.
 
 ## Tech Stack
 
@@ -14,19 +14,20 @@ Personal static website deployed to Hetzner VPS.
 
 ## Architecture
 
-This site deploys to the shared infrastructure in `../hetzner`:
+Woodpecker deploys `nomad.hcl` to the platform in `../server`:
 
 - Static files served by static-web-server in container (see `config.toml`)
-- Reverse proxy: caddy-docker-proxy handles TLS termination and routing
+- Traefik handles TLS termination and routing
 - Security headers, CSP, and compression configured in `config.toml`
 - The reverse proxy passes headers through unchanged
 - No database needed
 
 URLs:
 
-- `jruz.io` - main site
-- `www.jruz.io` - redirects to apex
-- `jruz-pr-{number}.jruz.io` - PR preview deployments
+- `jruz.dev` - main site
+- `jruz.io` - legacy site route, including the Keybase proof at `/keybase.txt`
+- Site redirects are managed in `../server/server/traefik/dynamic.toml`
+- `jruz-pr-{number}.jruz.dev` - PR preview deployments
 
 ## Code Style
 
