@@ -1,4 +1,11 @@
-FROM registry.jruz.io/node:24.21.0-11.27.0 AS builder
+ARG NODE_VERSION
+FROM docker.io/library/node:${NODE_VERSION}-slim AS builder
+
+ARG PNPM_VERSION
+RUN --mount=type=cache,target=/root/.npm \
+    npm install --global pnpm@${PNPM_VERSION}
+
+WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
@@ -9,8 +16,6 @@ COPY plugins/ plugins/
 COPY vite.config.ts tsconfig.json ./
 
 ARG REVISION
-ARG APP_PORT
-ENV APP_PORT=${APP_PORT}
 ENV REVISION=${REVISION}
 RUN pnpm vite build
 

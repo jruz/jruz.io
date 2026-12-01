@@ -12,32 +12,19 @@ if (!appPort) {
 const appUrl = `http://${appHostname}:${appPort}`;
 
 export default defineConfig({
-  testDir: "./playwright",
-  testMatch: "**/*.spec.ts",
-  snapshotPathTemplate: "{testDir}/screenshots/{arg}--{projectName}{ext}",
-  fullyParallel: false,
-  forbidOnly: true,
-  retries: 0,
-  workers: 1,
-  reporter: "list",
-  timeout: 5_000,
   expect: {
     timeout: 2_000,
     toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
   },
-  use: {
-    baseURL: appUrl,
-    actionTimeout: 2_000,
-    trace: "retain-on-failure",
-    screenshot: "only-on-failure",
-  },
+  forbidOnly: true,
+  fullyParallel: false,
   projects: [
     {
       name: "mobile",
       testIgnore: "**/lighthouse.spec.ts",
       use: {
         browserName: "chromium",
-        viewport: { width: 390, height: 844 },
+        viewport: { height: 844, width: 390 },
       },
     },
     {
@@ -45,7 +32,7 @@ export default defineConfig({
       testIgnore: "**/lighthouse.spec.ts",
       use: {
         browserName: "chromium",
-        viewport: { width: 1440, height: 900 },
+        viewport: { height: 900, width: 1440 },
       },
     },
     {
@@ -60,4 +47,17 @@ export default defineConfig({
       },
     },
   ],
+  reporter: "list",
+  retries: 0,
+  snapshotPathTemplate: "{testDir}/screenshots/{arg}--{projectName}{ext}",
+  testDir: "./playwright",
+  testMatch: "**/*.spec.ts",
+  timeout: 5_000,
+  use: {
+    actionTimeout: 2_000,
+    baseURL: appUrl,
+    screenshot: "only-on-failure",
+    trace: "retain-on-failure",
+  },
+  workers: 1,
 });

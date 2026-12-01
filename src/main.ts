@@ -3,9 +3,9 @@ import type { DefaultContext, Regl } from "regl";
 const config = {
   backgroundColor: [0.1364, 0.31, 0.4211],
   cloudColor: [0.02, 0.05, 0.06],
-  cloudScale: 0.5,
-  cloudDriftSpeed: 0.1,
   cloudContrast: 0.2,
+  cloudDriftSpeed: 0.1,
+  cloudScale: 0.5,
 };
 
 function supportsWebGL(): boolean {
@@ -41,25 +41,25 @@ function createDrawBackground(
   frag: string,
 ): () => void {
   return regl({
-    vert,
-    frag,
     attributes: {
       position: [-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1],
     },
+    count: 6,
+    frag,
     uniforms: {
-      time: (ctx: DefaultContext) => ctx.time,
+      backgroundColor: config.backgroundColor,
+      cloudColor: config.cloudColor,
+      cloudContrast: config.cloudContrast,
+      cloudDriftSpeed: config.cloudDriftSpeed,
+      cloudScale: config.cloudScale,
+      dpr: () => window.devicePixelRatio,
       resolution: (ctx: DefaultContext) => [
         ctx.viewportWidth,
         ctx.viewportHeight,
       ],
-      dpr: () => window.devicePixelRatio,
-      backgroundColor: config.backgroundColor,
-      cloudColor: config.cloudColor,
-      cloudScale: config.cloudScale,
-      cloudDriftSpeed: config.cloudDriftSpeed,
-      cloudContrast: config.cloudContrast,
+      time: (ctx: DefaultContext) => ctx.time,
     },
-    count: 6,
+    vert,
   });
 }
 
@@ -84,8 +84,8 @@ async function init(): Promise<void> {
   setupCanvas(canvas, viewport);
 
   const regl = createRegl({
+    attributes: { alpha: false, antialias: true },
     canvas,
-    attributes: { antialias: true, alpha: false },
   });
 
   const drawBackground = createDrawBackground(regl, vert, frag);
@@ -116,4 +116,4 @@ async function init(): Promise<void> {
   });
 }
 
-void init();
+await init();

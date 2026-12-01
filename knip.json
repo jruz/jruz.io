@@ -1,0 +1,15 @@
+{
+  "entry": [
+    "vite.config.ts!",
+    "src/main.ts!",
+    "playwright.config.ts",
+    "playwright/**/*.spec.ts",
+    "scripts/*.ts",
+    "scripts/**/*.test.ts",
+    ".oxlint/**/*.test.ts"
+  ],
+  "project": ["**/*.ts", ".oxlint/**/*.ts"],
+  "ignoreDependencies": ["zod", "glsl-noise"],
+  "playwright": { "config": [] },
+  "vite": { "config": [] }
+}

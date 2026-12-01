@@ -3,6 +3,7 @@
   "extends": "@tsconfig/strictest/tsconfig.json",
   "compilerOptions": {
     "lib": ["ESNext", "DOM"],
+    "types": ["bun", "node"],
     "target": "ESNext",
     "module": "Preserve",
     "moduleDetection": "force",
@@ -13,12 +14,12 @@
     "noEmit": true
   },
   "include": [
+    ".oxlint/**/*.ts",
     "plugins",
     "scripts",
     "src",
     "playwright",
     "vite.config.ts",
-    "playwright.config.ts",
-    "eslint.config.ts"
+    "playwright.config.ts"
   ]
 }

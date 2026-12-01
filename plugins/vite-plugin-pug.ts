@@ -20,21 +20,21 @@ export function pugPlugin(): Plugin {
   }
 
   return {
-    name: "vite-plugin-pug",
     configResolved(config: ResolvedConfig) {
       root = config.root;
-    },
-    transformIndexHtml: {
-      order: "pre",
-      handler() {
-        const pugPath = resolve(root, "index.pug");
-        return existsSync(pugPath) ? compilePug(pugPath) : undefined;
-      },
     },
     handleHotUpdate({ file, server }) {
       if (file.endsWith(".pug")) {
         server.ws.send({ type: "full-reload" });
       }
+    },
+    name: "vite-plugin-pug",
+    transformIndexHtml: {
+      handler() {
+        const pugPath = resolve(root, "index.pug");
+        return existsSync(pugPath) ? compilePug(pugPath) : undefined;
+      },
+      order: "pre",
     },
   };
 }

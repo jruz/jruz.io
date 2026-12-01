@@ -1,38 +1,52 @@
 {
   "name": "jruz.io",
-  "private": true,
   "version": "0.0.1",
+  "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.27.0",
-  "engines": {
-    "node": "24.21.0"
+  "scripts": {
+    "knip-check": "knip",
+    "knip-production-check": "knip --production",
+    "oxfmt-check": "oxfmt --check",
+    "oxlint-check": "oxlint --config .oxlintrc.json --deny-warnings --report-unused-disable-directives-severity error .",
+    "tsc-check": "tsc",
+    "stylelint-check": "stylelint \"src/**/*.css\"",
+    "pug-lint-check": "pug-lint src"
   },
   "dependencies": {
-    "regl": "2.1.1"
+    "regl": "2.1.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
+    "@oxlint/plugins": "1.93.0",
     "@playwright/test": "1.64.0",
-    "@tsconfig/strictest": "2.0.8",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.6",
     "@types/pug": "2.0.10",
     "cli-table3": "0.6.5",
-    "eslint": "10.1.0",
     "glsl-noise": "0.0.0",
     "glslify": "7.1.1",
     "jiti": "2.6.1",
+    "knip": "6.45.1",
     "lighthouse": "13.1.0",
     "lightningcss": "1.30.2",
+    "oxfmt": "0.78.0",
+    "oxlint": "1.93.0",
+    "oxlint-tsgolint": "7.0.2007",
     "picocolors": "1.1.1",
     "playwright-core": "1.64.0",
     "playwright-lighthouse": "4.0.0",
-    "prettier": "3.8.1",
     "pug": "3.0.3",
     "pug-lint": "2.7.0",
     "stylelint": "16.26.1",
     "stylelint-config-standard": "39.0.1",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.57.1",
+    "typescript": "7.0.2",
     "vite": "7.3.1",
     "vite-plugin-compression": "0.5.1"
+  },
+  "engines": {
+    "bun": "1.4.5",
+    "node": "26.13.1",
+    "pnpm": "12.21.0"
   }
 }

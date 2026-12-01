@@ -2,7 +2,6 @@ import type { Plugin } from "vite";
 
 export function inlineCssPlugin(): Plugin {
   return {
-    name: "vite-plugin-inline-css",
     apply: "build",
     enforce: "post",
     generateBundle(_options, bundle) {
@@ -32,5 +31,6 @@ export function inlineCssPlugin(): Plugin {
         },
       );
     },
+    name: "vite-plugin-inline-css",
   };
 }

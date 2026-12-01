@@ -1,0 +1,15 @@
+runtime: podman
+
+services:
+  lighthouse:
+    docker:
+      build:
+        context: .
+        dockerfile: Dockerfile.playwright
+        args: [NODE_VERSION, PNPM_VERSION, PLAYWRIGHT_VERSION]
+      run:
+        volume:
+          - "./scripts:/app/scripts:ro"
+          - "./lighthouse-results:/app/lighthouse-results"
+    command: [pnpm, exec, jiti, "...${LIGHTHOUSE_ARGS}"]
+    sops_file: .env.test.yaml

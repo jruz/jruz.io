@@ -1,8 +1,15 @@
+.direnv/
+/node_modules/
+/tmp/*
+!/tmp/.gitkeep
+/PLAN.md
+result
+
+# project entries below, everything above is managed by template-sync
 .DS_Store
 .env
 *.log
 PLAN.md
-
 build/
 dist/*
 !dist/.gitkeep
@@ -12,10 +19,6 @@ playwright/lighthouse-report/
 lighthouse-results/
 test-results/
 test/*.png
-
-.direnv/
 .vite/
 *.mjs
 .lsp
-
-result

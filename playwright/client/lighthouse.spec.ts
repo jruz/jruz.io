@@ -2,9 +2,9 @@ import { test } from "../fixtures";
 import { playAudit } from "playwright-lighthouse";
 
 const thresholds = {
-  performance: 90,
   accessibility: 100,
   "best-practices": 90,
+  performance: 90,
   seo: 90,
 };
 
@@ -14,13 +14,13 @@ test.describe("lighthouse", () => {
 
     await playAudit({
       page,
-      thresholds,
       port: 9222,
       reports: {
+        directory: "test-results/lighthouse-report",
         formats: { html: true },
-        directory: "playwright/lighthouse-report",
         name: `lighthouse-${testInfo.project.name}`,
       },
+      thresholds,
     });
   });
 });

@@ -6,9 +6,6 @@ steps:
     image: bash
     commands:
       - >-
-        podman build
-        --build-arg APP_PORT=8080
-        --build-arg REVISION=$(echo ${CI_COMMIT_SHA} | cut -c1-7)
-        --tag registry.jruz.io/jruz:${CI_COMMIT_SHA}
-        --label org.opencontainers.image.revision=${CI_COMMIT_SHA}
-        .
+        nix develop --command just image::build
+        registry.jruz.io/jruz:${CI_COMMIT_SHA}
+        ${CI_COMMIT_SHA}

@@ -106,9 +106,9 @@ function toScore(raw: number | null): number {
 
 function parseScores(raw: RawReport): Record<Category, number> {
   return {
-    performance: toScore(raw.categories.performance.score),
     accessibility: toScore(raw.categories.accessibility.score),
     "best-practices": toScore(raw.categories["best-practices"].score),
+    performance: toScore(raw.categories.performance.score),
     seo: toScore(raw.categories.seo.score),
   };
 }
@@ -118,9 +118,9 @@ function toMetricEntry(raw: RawReport, id: Metric): MetricEntry {
   if (!audit) throw new Error(`Missing metric audit: ${id}`);
   return {
     id,
+    score: toScore(audit.score),
     title: audit.title,
     value: audit.displayValue,
-    score: toScore(audit.score),
   };
 }
 
@@ -139,9 +139,9 @@ function isActionable(audit: RawAudit): boolean {
 
 function toAuditIssue(audit: RawAudit): AuditIssue {
   return {
+    savings: audit.metricSavings,
     title: audit.title,
     value: audit.displayValue,
-    savings: audit.metricSavings,
   };
 }
 
@@ -151,8 +151,8 @@ function parseFailingAudits(raw: RawReport): AuditIssue[] {
 
 function toThreadWork(item: Record<string, unknown>): ThreadWork {
   return {
-    label: String(item["groupLabel"]),
     durationMs: Number(item["duration"]),
+    label: String(item["groupLabel"]),
   };
 }
 
@@ -184,11 +184,11 @@ function parseUnusedJs(raw: RawReport): UnusedJs[] {
 
 function parseReport(raw: RawReport): Report {
   return {
-    scores: parseScores(raw),
-    metrics: parseMetrics(raw),
     failingAudits: parseFailingAudits(raw),
-    mainThread: parseMainThread(raw),
     longTasksCount: parseLongTasksCount(raw),
+    mainThread: parseMainThread(raw),
+    metrics: parseMetrics(raw),
+    scores: parseScores(raw),
     unusedJs: parseUnusedJs(raw),
   };
 }
@@ -366,7 +366,7 @@ function main(): void {
     const desktopRaw = readReport(desktopPath);
     const mobile = parseReport(mobileRaw);
     const desktop = parseReport(desktopRaw);
-    const paths = { mobileJson: mobilePath, desktopJson: desktopPath };
+    const paths = { desktopJson: desktopPath, mobileJson: mobilePath };
     const output = render(mobile, desktop, paths);
     console.log(output);
   } catch (err: unknown) {
