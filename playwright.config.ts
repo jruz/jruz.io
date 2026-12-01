@@ -17,7 +17,7 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
   },
   forbidOnly: true,
-  fullyParallel: false,
+  fullyParallel: true,
   projects: [
     {
       name: "mobile",
@@ -59,5 +59,4 @@ export default defineConfig({
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
   },
-  workers: 1,
 });
