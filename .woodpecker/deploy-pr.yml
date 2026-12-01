@@ -19,7 +19,7 @@ steps:
         nomad job run -output
         -var="tag=${CI_COMMIT_SHA}"
         -var="name=jruz-io-pr-${CI_COMMIT_PULL_REQUEST}"
-        -var="domain=jruz-pr-${CI_COMMIT_PULL_REQUEST}.jruz.io"
+        -var="domains=[\"jruz-pr-${CI_COMMIT_PULL_REQUEST}.jruz.dev\"]"
         nomad.hcl
         | jq --arg id "jruz-io-pr-${CI_COMMIT_PULL_REQUEST}"
         '.Job.ID = $id | .Job.Name = $id'

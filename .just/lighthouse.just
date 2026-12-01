@@ -1,9 +1,9 @@
 set working-directory := '..'
 
-run URL="https://jruz.io":
+run URL="https://jruz.dev":
     just lighthouse::compose scripts/lighthouse-run.ts {{ quote(URL) }}
 
-api URL="https://jruz.io":
+api URL="https://jruz.dev":
     just lighthouse::compose scripts/lighthouse-api.ts {{ quote(URL) }}
 
 [private]

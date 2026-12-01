@@ -23,5 +23,5 @@ steps:
         nomad job run
         -var="tag=${CI_COMMIT_SHA}"
         -var="name=jruz-io"
-        -var="domain=jruz.io"
+        -var='domains=["jruz.dev","jruz.io"]'
         nomad.hcl

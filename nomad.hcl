@@ -6,8 +6,8 @@ variable "name" {
   type = string
 }
 
-variable "domain" {
-  type = string
+variable "domains" {
+  type = list(string)
 }
 
 job "jruz-io" {
@@ -34,7 +34,7 @@ job "jruz-io" {
       provider = "nomad"
       tags = [
         "traefik.enable=true",
-        "traefik.http.routers.${var.name}.rule=Host(`${var.domain}`)",
+        "traefik.http.routers.${var.name}.rule=${join(" || ", formatlist("Host(`%s`)", var.domains))}",
         "traefik.http.routers.${var.name}.entrypoints=websecure",
         "traefik.http.routers.${var.name}.tls.certresolver=le",
       ]
