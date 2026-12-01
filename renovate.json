@@ -37,6 +37,18 @@
       "group": {
         "commitMessageTopic": "dependencies"
       }
+    },
+    {
+      "matchPackageNames": ["stylelint", "stylelint-config-standard"],
+      "groupName": "Stylelint",
+      "groupSlug": "stylelint",
+      "separateMajorMinor": false,
+      "commitMessagePrefix": "[deps] Stylelint:",
+      "commitMessageAction": "Update",
+      "commitMessageExtra": "",
+      "group": {
+        "commitMessageTopic": "dependencies"
+      }
     }
   ]
 }
