@@ -5,6 +5,7 @@ depends_on:
 
 when:
   - event: pull_request
+    evaluate: 'not (CI_COMMIT_SOURCE_BRANCH startsWith "renovate/")'
 
 steps:
   - name: PUSH
@@ -22,5 +23,5 @@ steps:
         -var="domains=[\"jruz-pr-${CI_COMMIT_PULL_REQUEST}.jruz.dev\"]"
         nomad.hcl
         | jq --arg id "jruz-io-pr-${CI_COMMIT_PULL_REQUEST}"
-        '.Job.ID = $id | .Job.Name = $id'
+        '.Job.ID = $id | .Job.Name = $id | .Job.Meta.pr = "true"'
         | nomad job run -json -
