@@ -11,8 +11,7 @@ result
 *.log
 PLAN.md
 build/
-dist/*
-!dist/.gitkeep
+dist/
 .pnpm-store/
 node_modules/
 playwright/lighthouse-report/
@@ -21,4 +20,6 @@ test-results/
 test/*.png
 .vite/
 *.mjs
+*.gen.ts
+/lib/
 .lsp

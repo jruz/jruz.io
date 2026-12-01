@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 
 COPY src/ src/
 COPY plugins/ plugins/
-COPY vite.config.ts tsconfig.json ./
+COPY vite.config.ts tsconfig.json rescript.json ./
 
 ARG REVISION
 ENV REVISION=${REVISION}

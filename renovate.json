@@ -39,6 +39,18 @@
       }
     },
     {
+      "matchPackageNames": ["rescript", "@rescript/runtime"],
+      "groupName": "ReScript",
+      "groupSlug": "rescript",
+      "separateMajorMinor": false,
+      "commitMessagePrefix": "[deps] ReScript:",
+      "commitMessageAction": "Update",
+      "commitMessageExtra": "",
+      "group": {
+        "commitMessageTopic": "dependencies"
+      }
+    },
+    {
       "matchPackageNames": ["stylelint", "stylelint-config-standard"],
       "groupName": "Stylelint",
       "groupSlug": "stylelint",

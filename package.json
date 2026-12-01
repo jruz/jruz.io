@@ -7,12 +7,18 @@
     "knip-check": "knip",
     "knip-production-check": "knip --production",
     "oxfmt-check": "oxfmt --check",
+    "rescript-check": "rescript build",
+    "rescript-format-check": "rescript format --check",
     "oxlint-check": "oxlint --config .oxlintrc.json --deny-warnings --report-unused-disable-directives-severity error .",
     "tsc-check": "tsc",
-    "stylelint-check": "stylelint \"src/**/*.css\"",
-    "pug-lint-check": "pug-lint src"
+    "stylelint-check": "stylelint \"src/**/*.css\""
   },
   "dependencies": {
+    "@fontsource/fira-mono": "5.3.0",
+    "@rescript/react": "0.15.0",
+    "@rescript/runtime": "12.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "regl": "2.1.1",
     "zod": "4.6.7"
   },
@@ -22,7 +28,6 @@
     "@tsconfig/strictest": "2.0.9",
     "@types/bun": "1.4.5",
     "@types/node": "26.6.6",
-    "@types/pug": "2.0.10",
     "cli-table3": "0.6.5",
     "glsl-noise": "0.0.0",
     "glslify": "7.1.1",
@@ -36,8 +41,7 @@
     "picocolors": "1.1.1",
     "playwright-core": "1.64.0",
     "playwright-lighthouse": "4.0.0",
-    "pug": "3.0.3",
-    "pug-lint": "2.7.0",
+    "rescript": "12.3.1",
     "stylelint": "16.26.1",
     "stylelint-config-standard": "39.0.1",
     "typescript": "7.0.2",

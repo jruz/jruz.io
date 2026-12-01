@@ -1,7 +1,6 @@
 {
   "entry": [
     "vite.config.ts!",
-    "src/main.ts!",
     "playwright.config.ts",
     "playwright/**/*.spec.ts",
     "scripts/*.ts",
@@ -9,7 +8,16 @@
     ".oxlint/**/*.test.ts"
   ],
   "project": ["**/*.ts", ".oxlint/**/*.ts"],
-  "ignoreDependencies": ["zod", "glsl-noise"],
+  "ignoreDependencies": [
+    "zod",
+    "glsl-noise",
+    "@fontsource/fira-mono",
+    "@rescript/runtime",
+    "@rescript/react",
+    "react",
+    "react-dom",
+    "regl"
+  ],
   "playwright": { "config": [] },
   "vite": { "config": [] }
 }

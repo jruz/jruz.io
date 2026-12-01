@@ -25,7 +25,7 @@ test.describe("assets - uncompressed", () => {
     const html = await response.text();
     const revision = extractAttr(
       html,
-      /meta[^>]+name="revision"[^>]+content="([^"]+)"/,
+      /<meta(?=[^>]*name="revision")[^>]*content="([^"]+)"/,
     );
     expect(revision).toBeTruthy();
   });

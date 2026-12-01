@@ -1,6 +1,7 @@
 set working-directory := '..'
 
 check:
+    just ts::rescript-check
     sandbox pnpm run \
       --parallel \
       --no-bail \
@@ -13,6 +14,7 @@ fix:
     just ts::oxlint-fix
     just ts::oxfmt-fix
     just ts::stylelint-fix
+    just ts::rescript-fix
 
 install:
     sandbox pnpm install \
@@ -56,3 +58,9 @@ tsc-check:
 
 stylelint-fix:
     sandbox pnpm exec stylelint "src/**/*.css" --fix
+
+rescript-check:
+    sandbox pnpm run rescript-check
+
+rescript-fix:
+    sandbox pnpm exec rescript format

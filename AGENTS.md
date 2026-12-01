@@ -4,12 +4,13 @@ Personal static website deployed to Hetzner VPS.
 
 ## Tech Stack
 
-- **TypeScript** - Type-safe JavaScript
+- **ReScript** - App code
+- **ReScript React** - Prerendered page with lazy loaded islands
+- **TypeScript** - Vite plugins, scripts and Playwright tests
 - **Vite** - Build tool and dev server
 - **regl** - Functional WebGL
 - **glslify** - GLSL shader modules
 - **Lightning CSS** - CSS transforms and minification
-- **Pug** - HTML templating
 
 ## Architecture
 
@@ -40,17 +41,31 @@ Follow the patterns defined in the respective skills:
 
 ```
 src/
-  index.pug         # HTML template
-  main.ts           # TypeScript entry
+  index.html        # Shell with canvas and #root
+  Prerender.res     # Renders pages/Index.res into #root at build time
+  Main.res          # Browser entry: mounts islands and starts the background
+  pages/            # Page components
+  components/       # React components, including island mounts
+  data/             # Static content as data
+  lib/
+    background/     # WebGL background and its lazy renderer
+    island/         # Island ids, loader and mount helper
+  bindings/         # ReScript bindings for browser APIs and regl
   style.css         # Styles (native CSS)
   shaders/
     background.vert # Vertex shader
     background.frag # Fragment shader (uses glslify)
 plugins/
-  vite-plugin-glslify.js  # Custom vite plugin for glslify
-  vite-plugin-pug.js      # Custom vite plugin for pug
+  vite-plugin-rescript.ts    # Runs rescript build and watch
+  vite-plugin-prerender.ts   # Fills #root with Prerender.render
+  vite-plugin-revision.ts    # Injects the revision meta tag
+  vite-plugin-glslify.ts     # Compiles shaders with glslify
 dist/               # Build output (deployed to server)
 ```
+
+ReScript compiles in-source to gitignored `*.res.mjs` files, and genType emits gitignored `*.gen.ts` files.
+
+Content that must stay out of the static HTML goes in an island: add a variant to `lib/island/Island.res`, render `IslandPlaceholder` in the page, and load its component in `lib/island/Islands.res`.
 
 ## Commands
 

@@ -3,7 +3,9 @@ import { defineConfig } from "vite";
 import compression from "vite-plugin-compression";
 import { glslifyPlugin } from "./plugins/vite-plugin-glslify.ts";
 import { inlineCssPlugin } from "./plugins/vite-plugin-inline-css.ts";
-import { pugPlugin } from "./plugins/vite-plugin-pug.ts";
+import { prerenderPlugin } from "./plugins/vite-plugin-prerender.ts";
+import { rescriptPlugin } from "./plugins/vite-plugin-rescript.ts";
+import { revisionPlugin } from "./plugins/vite-plugin-revision.ts";
 import { stripCrossoriginPlugin } from "./plugins/vite-plugin-strip-crossorigin.ts";
 
 const serveOptions = () => {
@@ -38,8 +40,10 @@ export default defineConfig(({ command }) => ({
     transformer: "lightningcss",
   },
   plugins: [
+    rescriptPlugin(),
     glslifyPlugin(),
-    pugPlugin(),
+    prerenderPlugin(),
+    revisionPlugin(),
     stripCrossoriginPlugin(),
     inlineCssPlugin(),
     compression({
