@@ -13,14 +13,14 @@ test.describe("jruz.io", () => {
     await expect(heading).toHaveText("jruz");
   });
 
-  test("navigation has code section with codeberg link", async ({ page }) => {
+  test("navigation has code section with github link", async ({ page }) => {
     await page.goto("/");
     const codeSection = page.locator("nav section").filter({ hasText: "code" });
     const heading = codeSection.locator("h2");
     await expect(heading).toHaveText("code");
     const link = codeSection.locator("a");
-    await expect(link).toHaveText("codeberg");
-    await expect(link).toHaveAttribute("href", "https://codeberg.org/jruz");
+    await expect(link).toHaveText("github");
+    await expect(link).toHaveAttribute("href", "https://github.com/jruz");
     await expect(link).toHaveAttribute("rel", "noopener");
   });
 
