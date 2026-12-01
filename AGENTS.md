@@ -55,7 +55,8 @@ dist/               # Build output (deployed to server)
 ## Commands
 
 - `just --list --list-submodules` lists all recipes.
-- `just run` starts the dev server with hot reload.
+- `just run` starts the dev server with hot reload at `https://jruz.dev.mini`.
+- Worktrees are served at `https://<worktree>-jruz.dev.mini`.
 - `just check` runs all checks.
 - `just fix` applies lint and format fixes.
 - `just test` runs unit tests.

@@ -19,10 +19,14 @@ git-hooks:
     git config --local core.hooksPath .githooks
 
 run:
+    just traefik
     sandbox \
         --env APP_PORT \
-        --publish "${APP_PORT}:${APP_PORT}" \
+        --publish "127.0.0.1:${APP_PORT}:${APP_PORT}" \
         -- pnpm vite
+
+traefik:
+    nu scripts/traefik.nu
 
 check:
     just ts::check

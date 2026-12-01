@@ -12,7 +12,7 @@ const serveOptions = () => {
     throw new Error("APP_PORT is required");
   }
   const options = {
-    allowedHosts: ["minisforum"],
+    allowedHosts: [".dev.mini"],
     host: "0.0.0.0",
     port: Number(appPort),
   };
