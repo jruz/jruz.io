@@ -14,7 +14,11 @@ const appUrl = `http://${appHostname}:${appPort}`;
 export default defineConfig({
   expect: {
     timeout: 2_000,
-    toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
+    toHaveScreenshot: {
+      maxDiffPixels: 0,
+      stylePath: "./playwright/screenshot.css",
+      threshold: 0,
+    },
   },
   forbidOnly: true,
   fullyParallel: true,

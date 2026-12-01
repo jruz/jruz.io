@@ -55,11 +55,8 @@ test.describe("jruz.io", () => {
 
   test("visual snapshot", async ({ page }) => {
     await page.goto("/");
-    const canvas = page.locator("#canvas");
-    await expect(canvas).toBeVisible();
-    await canvas.evaluate((el) => {
-      el.style.visibility = "hidden";
-    });
+    const contactLink = page.getByRole("link", { name: "signal" });
+    await expect(contactLink).toBeVisible();
     await expect(page).toHaveScreenshot("index.png");
   });
 });
