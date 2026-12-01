@@ -2,3 +2,6 @@ minimumReleaseAge: 10080
 allowBuilds:
   core-js: false
   esbuild: false
+minimumReleaseAgeExclude:
+  # Renovate security update: vite@7.3.7
+  - vite@7.3.7
