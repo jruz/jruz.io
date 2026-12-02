@@ -45,7 +45,7 @@
     "stylelint": "16.26.1",
     "stylelint-config-standard": "39.0.1",
     "typescript": "7.0.2",
-    "vite": "7.3.7",
+    "vite": "7.3.8",
     "vite-plugin-compression": "0.5.1"
   },
   "engines": {
