@@ -14,7 +14,8 @@
     "stylelint-check": "stylelint \"src/**/*.css\""
   },
   "dependencies": {
-    "@fontsource/fira-mono": "5.3.0",
+    "@fontsource/ia-writer-mono": "5.3.0",
+    "@fontsource/ia-writer-quattro": "5.3.0",
     "@rescript/react": "0.15.0",
     "@rescript/runtime": "12.3.1",
     "react": "19.3.1",

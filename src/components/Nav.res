@@ -2,7 +2,7 @@ module Item = {
   @react.component
   let make = (~link: Links.link) =>
     <li className="nav__item">
-      <a className="nav__link" href=link.href rel="noopener"> {React.string(link.label)} </a>
+      <a className="nav__link link" href=link.href rel="noopener"> {React.string(link.label)} </a>
     </li>
 }
 

@@ -33,7 +33,7 @@ test.describe("assets - uncompressed", () => {
   test("css is inlined", async ({ request }) => {
     const index = await request.get("/");
     const html = await index.text();
-    expect(html).toMatch(/<style>[^<]+<\/style>/);
+    expect(html).toMatch(/<style>.+?<\/style>/s);
   });
 
   test("js is served", async ({ request }) => {
@@ -75,7 +75,7 @@ test.describe("assets - compressed", () => {
       headers: { "Accept-Encoding": "br" },
     });
     const html = await response.text();
-    expect(html).toMatch(/<style>[^<]+<\/style>/);
+    expect(html).toMatch(/<style>.+?<\/style>/s);
   });
 
   test("js.br is served", async ({ request }) => {
