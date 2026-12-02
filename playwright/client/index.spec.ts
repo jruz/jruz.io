@@ -4,13 +4,13 @@ import { test } from "../fixtures";
 test.describe("jruz.io", () => {
   test("page has correct title", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle("jruz");
+    await expect(page).toHaveTitle("Javier Ruz — Senior Software Engineer");
   });
 
   test("main heading is visible", async ({ page }) => {
     await page.goto("/");
     const heading = page.locator("h1");
-    await expect(heading).toHaveText("jruz");
+    await expect(heading).toHaveText("Javier Ruz");
   });
 
   test("navigation has code section with github link", async ({ page }) => {
@@ -81,6 +81,8 @@ test.describe("jruz.io", () => {
     await page.goto("/");
     const contactLink = page.getByRole("link", { name: "whatsapp" });
     await expect(contactLink).toBeVisible();
+    const bio = page.getByRole("region", { name: "Bio" });
+    await expect(bio).toBeVisible();
     await expect(page).toHaveScreenshot("index.png");
   });
 });

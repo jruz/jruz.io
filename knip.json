@@ -11,7 +11,8 @@
   "ignoreDependencies": [
     "zod",
     "glsl-noise",
-    "@fontsource/fira-mono",
+    "@fontsource/ia-writer-mono",
+    "@fontsource/ia-writer-quattro",
     "@rescript/runtime",
     "@rescript/react",
     "react",

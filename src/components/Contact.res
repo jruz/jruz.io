@@ -10,11 +10,17 @@ let whatsappUrl = () =>
     ? reveal("emanresu=epyt&zurj=emanresu?/dnes//:ppastahw")
     : reveal("emanresu=epyt&zurj=emanresu?/dnes/moc.ppastahw.bew//:sptth")
 
+let emailUrl = () => reveal("oi.zurj@ivaj:otliam")
+
 module View = {
   @react.component
   let make = () =>
     <Nav.List
-      links=[{label: "signal", href: signalUrl()}, {label: "whatsapp", href: whatsappUrl()}]
+      links=[
+        {label: "email", href: emailUrl()},
+        {label: "signal", href: signalUrl()},
+        {label: "whatsapp", href: whatsappUrl()},
+      ]
     />
 }
 

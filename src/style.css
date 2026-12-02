@@ -1,16 +1,25 @@
-@import url("@fontsource/fira-mono/latin-400.css");
+@import url("@fontsource/ia-writer-quattro/latin-400.css");
+@import url("@fontsource/ia-writer-mono/latin-400.css");
 
 :root {
   --fg: #fff;
   --fg-muted: #888;
-  --font-mono: "Fira Mono", monospace;
+  --font-text: "iA Writer Quattro", sans-serif;
+  --font-mono: "iA Writer Mono", monospace;
+  --font-size: 1rem;
+  --type-ratio: 1.25;
+  --type-small: calc(var(--font-size) / var(--type-ratio));
+  --type-xsmall: calc(var(--type-small) / var(--type-ratio));
+  --accent: #f2c088;
+  --tap-size: 36px;
+  --type-title: calc(var(--font-size) * var(--type-ratio) * var(--type-ratio));
 }
 
 .page {
-  height: 100dvh;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.6;
+  min-height: 100dvh;
+  font-family: var(--font-text);
+  font-size: var(--font-size);
+  line-height: 1.5;
   color: var(--fg);
   background: #000;
   margin: 0;
@@ -26,13 +35,14 @@
 }
 
 .page__root {
-  height: 100%;
+  min-height: 100dvh;
 }
 
 .page__content {
   position: relative;
   z-index: 1;
-  height: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   padding: 0 3rem;
@@ -43,31 +53,65 @@
 }
 
 .page__title {
-  font-size: 1.5rem;
+  font-size: var(--type-title);
+  line-height: 1.2;
   font-weight: 400;
-  text-transform: lowercase;
-  margin-top: 10rem;
+  margin-top: 4rem;
+  margin-bottom: 0.5rem;
+
+  @media (width < 640px) and (height >= 800px) {
+    margin-top: 0;
+  }
 
   @media (width >= 640px) {
-    margin-top: 25rem;
+    margin-top: 10rem;
   }
 }
 
-.page__footer {
-  margin-top: 6rem;
+.page__intro {
+  display: flex;
+  flex-direction: column;
 
-  @media (width >= 640px) {
+  @media (width < 640px) and (height >= 800px) {
+    box-sizing: border-box;
+    height: calc(100dvh * 2 / 3);
+    padding-top: calc(100dvh / 3 - var(--type-title) * 0.6 - 1rem);
+  }
+}
+
+.page__role {
+  margin-top: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-xsmall);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+}
+
+.bio {
+  max-width: 60ch;
+}
+
+.bio__tagline {
+  color: var(--fg-muted);
+}
+
+.page__footer {
+  margin-top: 3rem;
+
+  @media (width >= 640px), (height >= 800px) {
     margin-top: auto;
   }
 
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--type-xsmall);
   color: var(--fg-muted);
   text-align: center;
   padding-bottom: 1rem;
 }
 
 .island {
-  min-height: calc(var(--island-rows) * 44px);
+  min-height: calc(var(--island-rows) * var(--tap-size));
 
   @media (width >= 640px) {
     min-height: auto;
@@ -81,6 +125,10 @@
 
   &:nth-child(2) {
     animation-delay: 500ms;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 700ms;
   }
 
   @media (width >= 640px) {
@@ -100,22 +148,29 @@
 }
 
 .nav {
+  font-family: var(--font-mono);
+  font-size: var(--type-small);
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   gap: 1.5rem;
   margin-top: auto;
   text-align: right;
 
+  @media (width < 640px) and (height >= 800px) {
+    margin-top: calc(var(--type-xsmall) * -0.75);
+  }
+
   @media (width >= 640px) {
     flex-direction: row;
-    gap: 4rem;
+    gap: 8rem;
     margin-top: 3rem;
     text-align: left;
   }
 }
 
 .nav__title {
-  font-size: 0.75rem;
+  margin-top: 0;
+  font-size: var(--type-xsmall);
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -150,18 +205,39 @@
 .nav__link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  font-size: 1rem;
+  min-height: var(--tap-size);
+  font-size: 1em;
   color: var(--fg);
-  text-decoration: none;
 
   @media (width >= 640px) {
     display: inline;
     min-height: auto;
     font-size: inherit;
   }
+}
 
-  &:hover {
-    text-decoration: underline;
+.get-in-touch__link {
+  color: var(--accent);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.6em;
+  transition:
+    color 200ms ease,
+    text-decoration-color 300ms ease,
+    text-underline-offset 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.25em;
   }
 }
