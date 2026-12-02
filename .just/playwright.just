@@ -11,7 +11,11 @@ run *ARGS:
         let projects = if '--project' in $args {
             []
         } else {
-            ['--project' 'mobile' '--project' 'desktop']
+            [
+                '--project' 'mobile'
+                '--project' 'mobile-large'
+                '--project' 'desktop'
+            ]
         }
         $env.PLAYWRIGHT_ARGS = ($args | append $projects | to json --raw)
         ^compose run --config compose.playwright.yaml
