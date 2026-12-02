@@ -95,9 +95,9 @@ Worktrees live in parent directory with prefix: `feat-`, `bugs-`, `refa-`, `deps
 
 ## Testing
 
-- `just playwright::run` runs the mobile and desktop browser tests.
+- `just playwright::run` runs the browser tests for the viewports in `playwright.config.ts`.
 - `just playwright::run --project lighthouse` runs the local Lighthouse audit.
-- `just playwright::update-snapshots` updates mobile and desktop baselines.
+- `just playwright::update-snapshots` updates the viewport baselines.
 - `just lighthouse::run URL` runs Lighthouse in a container against a deployed URL.
 - `just lighthouse::api URL` runs Lighthouse via PageSpeed Insights API.
 - Use `Skill(chrome)` to debug UI issues in a real browser

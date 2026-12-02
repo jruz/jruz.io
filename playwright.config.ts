@@ -32,6 +32,14 @@ export default defineConfig({
       },
     },
     {
+      name: "mobile-large",
+      testIgnore: "**/lighthouse.spec.ts",
+      use: {
+        browserName: "chromium",
+        viewport: { height: 932, width: 430 },
+      },
+    },
+    {
       name: "desktop",
       testIgnore: "**/lighthouse.spec.ts",
       use: {
