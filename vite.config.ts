@@ -4,6 +4,7 @@ import compression from "vite-plugin-compression";
 import { glslifyPlugin } from "./plugins/vite-plugin-glslify.ts";
 import { inlineCssPlugin } from "./plugins/vite-plugin-inline-css.ts";
 import { prerenderPlugin } from "./plugins/vite-plugin-prerender.ts";
+import { profileMarkdownPlugin } from "./plugins/vite-plugin-profile-markdown.ts";
 import { rescriptPlugin } from "./plugins/vite-plugin-rescript.ts";
 import { revisionPlugin } from "./plugins/vite-plugin-revision.ts";
 import { stripCrossoriginPlugin } from "./plugins/vite-plugin-strip-crossorigin.ts";
@@ -26,6 +27,7 @@ export default defineConfig(({ command }) => ({
   build: {
     cssMinify: "lightningcss",
     emptyOutDir: true,
+    manifest: "asset-manifest.json",
     minify: "esbuild",
     outDir: "../dist",
     sourcemap: true,
@@ -43,6 +45,7 @@ export default defineConfig(({ command }) => ({
     rescriptPlugin(),
     glslifyPlugin(),
     prerenderPlugin(),
+    profileMarkdownPlugin(),
     revisionPlugin(),
     stripCrossoriginPlugin(),
     inlineCssPlugin(),

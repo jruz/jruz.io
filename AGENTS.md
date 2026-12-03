@@ -42,12 +42,11 @@ Follow the patterns defined in the respective skills:
 
 ```
 src/
-  index.html        # Shell with canvas and #root
-  Prerender.res     # Renders pages/Index.res into #root at build time
+  Prerender.res     # Renders the complete HTML document and pages/Index.res
   Main.res          # Browser entry: mounts islands and starts the background
   pages/            # Page components
   components/       # React components, including island mounts
-  data/             # Static content as data
+  data/             # Shared profile and link data
   lib/
     background/     # WebGL background and its lazy renderer
     island/         # Island ids, loader and mount helper
@@ -58,7 +57,8 @@ src/
     background.frag # Fragment shader (uses glslify)
 plugins/
   vite-plugin-rescript.ts    # Runs rescript build and watch
-  vite-plugin-prerender.ts   # Fills #root with Prerender.render
+  vite-plugin-prerender.ts   # Feeds the generated HTML document through Vite
+  vite-plugin-profile-markdown.ts # Generates index.md and llms.txt from shared data
   vite-plugin-revision.ts    # Injects the revision meta tag
   vite-plugin-glslify.ts     # Compiles shaders with glslify
 dist/               # Build output (deployed to server)
@@ -94,6 +94,13 @@ Worktrees live in parent directory with prefix: `feat-`, `bugs-`, `refa-`, `deps
 - List: `git worktree list`
 
 ## Testing
+
+Keep HTML assertions in `playwright/client/`, including assertions about `<head>`.
+
+- `playwright/client/index.no-js.spec.ts`: Test the prerendered document with JavaScript disabled.
+- `playwright/client/index.spec.ts`: Test JavaScript behavior and visual snapshots.
+- `playwright/server/assets.spec.ts`: Test HTTP status codes, headers, and compression.
+- `playwright/server/resources.spec.ts`: Test standalone files such as the sitemap and Markdown.
 
 - `just playwright::run` runs the browser tests for the viewports in `playwright.config.ts`.
 - `just playwright::run --project lighthouse` runs the local Lighthouse audit.
