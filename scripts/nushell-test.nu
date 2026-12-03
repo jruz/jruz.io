@@ -3,7 +3,7 @@
 use std/log
 
 def get-test-files [root: path]: nothing -> list<string> {
-    let files = (^fd --hidden --type file --absolute-path --exclude .git
+    let files = (^fd --hidden --no-ignore-parent --type file --absolute-path --exclude .git
         '\.test\.nu$' $root)
     $files | lines | sort
 }
