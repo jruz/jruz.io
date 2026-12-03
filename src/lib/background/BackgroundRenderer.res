@@ -12,7 +12,14 @@ type uniforms = {
   time: Regl.context => float,
 }
 
-let devicePixelRatio = () => Web.window->Web.devicePixelRatio
+let devicePixelRatio = () => {
+  let ratio = Web.window->Web.devicePixelRatio
+  if ratio > 1. {
+    1.
+  } else {
+    ratio
+  }
+}
 
 let uniforms = {
   backgroundColor: [0.1364, 0.31, 0.4211],
@@ -34,8 +41,10 @@ let getViewport = () =>
   }
 
 let setupCanvas = (canvas, viewport) => {
-  canvas->Web.setCanvasWidth(viewport->Web.viewportWidth *. devicePixelRatio())
-  canvas->Web.setCanvasHeight(viewport->Web.viewportHeight *. devicePixelRatio())
+  let width = viewport->Web.viewportWidth
+  let ratio = devicePixelRatio() *. 0.5
+  canvas->Web.setCanvasWidth(width *. ratio)
+  canvas->Web.setCanvasHeight(viewport->Web.viewportHeight *. ratio)
 }
 
 let startFrames = (regl, draw) =>

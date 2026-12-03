@@ -48,6 +48,17 @@ test.describe("jruz.io", () => {
     await expect(canvas).toBeVisible();
   });
 
+  test("background resolution scales with the viewport", async ({ page }) => {
+    await page.setViewportSize({ height: 600, width: 800 });
+    await page.goto("/");
+    const canvas = page.locator("#canvas");
+    await expect(canvas).toHaveAttribute("width", "400");
+    await expect(canvas).toHaveAttribute("height", "300");
+    await page.setViewportSize({ height: 600, width: 600 });
+    await expect(canvas).toHaveAttribute("width", "300");
+    await expect(canvas).toHaveAttribute("height", "300");
+  });
+
   test("visual snapshot", async ({ page }) => {
     await page.goto("/");
     const contactLink = page.getByRole("link", { name: "whatsapp" });
