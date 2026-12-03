@@ -15,7 +15,8 @@ run *ARGS:
                 '--project' 'server'
                 '--project' 'mobile-small'
                 '--project' 'mobile-large'
-                '--project' 'desktop'
+                '--project' 'desktop-small'
+                '--project' 'desktop-large'
             ]
         }
         $env.PLAYWRIGHT_ARGS = ($args | append $projects | to json --raw)

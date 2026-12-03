@@ -42,6 +42,51 @@ test.describe("jruz.io", () => {
     });
   });
 
+  test("page accessibility tree excludes decorative elements", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const whatsapp = page.getByRole("link", { name: "whatsapp" });
+    const navigation = page.getByRole("navigation");
+    const footer = page.locator("footer");
+    const canvas = page.locator("canvas");
+    await expect(whatsapp).toBeVisible();
+    await expect(navigation).toMatchAriaSnapshot(`
+      - navigation:
+        - heading "contact" [level=2]
+        - list:
+          - listitem:
+            - link "email"
+          - listitem:
+            - link "signal"
+          - listitem:
+            - link "whatsapp"
+        - heading "code" [level=2]
+        - list:
+          - listitem:
+            - link "github"
+    `);
+    await expect(footer).toMatchAriaSnapshot(`
+      - text: made with ♥ in the eu
+    `);
+    await expect(canvas).toHaveAttribute("aria-hidden", "true");
+  });
+
+  test("contact links have accessible target sizes", async ({ page }) => {
+    await page.goto("/");
+    const contact = page.locator("nav section").filter({ hasText: "contact" });
+    const links = contact.getByRole("link");
+    await expect(links).toHaveCount(3);
+    const allLinks = await links.all();
+    const measurements = allLinks.map((link) => link.boundingBox());
+    const boxes = await Promise.all(measurements);
+    boxes.forEach((box) => {
+      if (box === null) throw new Error("Contact link has no bounding box");
+      expect(box.width).toBeGreaterThanOrEqual(24);
+      expect(box.height).toBeGreaterThanOrEqual(24);
+    });
+  });
+
   test("canvas is visible", async ({ page }) => {
     await page.goto("/");
     const canvas = page.locator("#canvas");

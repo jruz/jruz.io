@@ -41,7 +41,7 @@ module Document = {
         <link rel="stylesheet" href="/style.css" />
       </head>
       <body className="page">
-        <canvas className="page__canvas" id="canvas" />
+        <canvas className="page__canvas" id="canvas" ariaHidden=true />
         <div className="page__root" id="root">
           <Index />
         </div>

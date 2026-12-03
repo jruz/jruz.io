@@ -3,13 +3,13 @@
 
 :root {
   --fg: #fff;
-  --fg-muted: #888;
+  --fg-muted: #bbb;
+  --fg-footer: #bababa;
   --font-text: "iA Writer Quattro", sans-serif;
   --font-mono: "iA Writer Mono", monospace;
   --font-size: 1rem;
   --type-ratio: 1.25;
   --type-small: calc(var(--font-size) / var(--type-ratio));
-  --type-xsmall: calc(var(--type-small) / var(--type-ratio));
   --accent: #f2c088;
   --tap-size: 36px;
   --type-title: calc(var(--font-size) * var(--type-ratio) * var(--type-ratio));
@@ -42,6 +42,8 @@
   position: relative;
   z-index: 1;
   min-height: 100dvh;
+  max-width: 1440px;
+  margin-inline: auto;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -64,7 +66,7 @@
   }
 
   @media (width >= 640px) {
-    margin-top: 10rem;
+    margin-top: calc(100dvh / 3 - var(--type-title) * 0.6 - 2rem);
   }
 }
 
@@ -82,7 +84,7 @@
 .page__role {
   margin-top: 0;
   font-family: var(--font-mono);
-  font-size: var(--type-xsmall);
+  font-size: var(--type-small);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--fg-muted);
@@ -90,10 +92,10 @@
 
 .bio {
   max-width: 60ch;
-}
 
-.bio__tagline {
-  color: var(--fg-muted);
+  @media (width >= 640px) {
+    margin-top: 0.5rem;
+  }
 }
 
 .page__footer {
@@ -104,8 +106,8 @@
   }
 
   font-family: var(--font-mono);
-  font-size: var(--type-xsmall);
-  color: var(--fg-muted);
+  font-size: var(--type-small);
+  color: var(--fg-footer);
   text-align: center;
   padding-bottom: 1rem;
 }
@@ -157,20 +159,20 @@
   text-align: right;
 
   @media (width < 640px) and (height >= 800px) {
-    margin-top: calc(var(--type-xsmall) * -0.75);
+    margin-top: calc(var(--type-small) * -0.75);
   }
 
   @media (width >= 640px) {
     flex-direction: row;
     gap: 8rem;
-    margin-top: 3rem;
+    margin-top: 4rem;
     text-align: left;
   }
 }
 
 .nav__title {
   margin-top: 0;
-  font-size: var(--type-xsmall);
+  font-size: var(--type-small);
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -186,13 +188,13 @@
 
 .nav__item {
   &::after {
-    content: " ←";
+    content: " ←" / "";
     color: var(--fg-muted);
   }
 
   @media (width >= 640px) {
     &::before {
-      content: "→ ";
+      content: "→ " / "";
       color: var(--fg-muted);
     }
 
@@ -210,9 +212,7 @@
   color: var(--fg);
 
   @media (width >= 640px) {
-    display: inline;
-    min-height: auto;
-    font-size: inherit;
+    min-height: 28px;
   }
 }
 

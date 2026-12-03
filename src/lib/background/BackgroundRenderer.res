@@ -21,6 +21,8 @@ let devicePixelRatio = () => {
   }
 }
 
+let reducedMotion = Web.window->Web.matchMedia("(prefers-reduced-motion: reduce)")
+
 let uniforms = {
   backgroundColor: [0.1364, 0.31, 0.4211],
   cloudColor: [0.02, 0.05, 0.06],
@@ -29,7 +31,12 @@ let uniforms = {
   cloudScale: 0.5,
   dpr: devicePixelRatio,
   resolution: context => [context.viewportWidth, context.viewportHeight],
-  time: context => context.time,
+  time: context =>
+    if reducedMotion->Web.matches {
+      0.
+    } else {
+      context.time
+    },
 }
 
 let fullScreenQuad = [-1., -1., 1., -1., -1., 1., -1., 1., 1., -1., 1., 1.]
@@ -41,10 +48,15 @@ let getViewport = () =>
   }
 
 let setupCanvas = (canvas, viewport) => {
-  let width = viewport->Web.viewportWidth
   let ratio = devicePixelRatio() *. 0.5
-  canvas->Web.setCanvasWidth(width *. ratio)
-  canvas->Web.setCanvasHeight(viewport->Web.viewportHeight *. ratio)
+  let width = Web.floor(viewport->Web.viewportWidth *. ratio)
+  let height = Web.floor(viewport->Web.viewportHeight *. ratio)
+  if canvas->Web.canvasWidth != width {
+    canvas->Web.setCanvasWidth(width)
+  }
+  if canvas->Web.canvasHeight != height {
+    canvas->Web.setCanvasHeight(height)
+  }
 }
 
 let startFrames = (regl, draw) =>
@@ -57,29 +69,54 @@ let start = canvas => {
   let viewport = getViewport()
   setupCanvas(canvas, viewport)
 
-  let regl = Regl.create({attributes: {alpha: false, antialias: true}, canvas})
+  let regl = Regl.create({attributes: {alpha: false, antialias: true, depth: false}, canvas})
   let draw = regl->Regl.compile({
     attributes: {position: fullScreenQuad},
     count: 6,
+    depth: {enable: false},
     frag,
     uniforms,
     vert,
   })
 
+  let frame = ref(None)
+  let renderStill = () => {
+    regl->Regl.clear({color: [0., 0., 0., 1.]})
+    draw()
+  }
+  let scheduleStill = () => {
+    Web.window
+    ->Web.requestAnimationFrame(_ => {
+      if reducedMotion->Web.matches && !(Web.document->Web.hidden) {
+        regl->Regl.poll
+        renderStill()
+      }
+    })
+    ->ignore
+  }
+  let updateMotion = () => {
+    frame.contents->Option.forEach(frame => frame->Regl.cancel)
+    frame := None
+    if !(Web.document->Web.hidden) {
+      setupCanvas(canvas, viewport)
+      regl->Regl.poll
+      if reducedMotion->Web.matches {
+        scheduleStill()
+      } else {
+        frame := Some(startFrames(regl, draw))
+      }
+    }
+  }
   let handleResize = () => {
     setupCanvas(canvas, viewport)
     regl->Regl.poll
+    if reducedMotion->Web.matches && !(Web.document->Web.hidden) {
+      scheduleStill()
+    }
   }
   Web.window->Web.onWindowResize(handleResize)
   viewport->Web.onViewportResize(handleResize)
-
-  let frame = ref(startFrames(regl, draw))
-  Web.document->Web.onVisibilityChange(() =>
-    if Web.document->Web.hidden {
-      frame.contents->Regl.cancel
-    } else {
-      regl->Regl.poll
-      frame := startFrames(regl, draw)
-    }
-  )
+  Web.document->Web.onVisibilityChange(updateMotion)
+  reducedMotion->Web.onMediaQueryChange(updateMotion)
+  updateMotion()
 }

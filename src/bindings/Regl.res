@@ -10,6 +10,7 @@ type context = {
 type contextAttributes = {
   alpha: bool,
   antialias: bool,
+  depth: bool,
 }
 
 type options = {
@@ -18,10 +19,12 @@ type options = {
 }
 
 type attributes = {position: array<float>}
+type depth = {enable: bool}
 
 type command<'uniforms> = {
   attributes: attributes,
   count: int,
+  depth: depth,
   frag: string,
   uniforms: 'uniforms,
   vert: string,

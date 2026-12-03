@@ -46,12 +46,21 @@ export default defineConfig({
       },
     },
     {
-      name: "desktop",
+      name: "desktop-small",
       testIgnore: "**/lighthouse.spec.ts",
       testMatch: "**/client/**/*.spec.ts",
       use: {
         browserName: "chromium",
-        viewport: { height: 900, width: 1440 },
+        viewport: { height: 1080, width: 1920 },
+      },
+    },
+    {
+      name: "desktop-large",
+      testIgnore: "**/lighthouse.spec.ts",
+      testMatch: "**/client/**/*.spec.ts",
+      use: {
+        browserName: "chromium",
+        viewport: { height: 1440, width: 2560 },
       },
     },
     {
