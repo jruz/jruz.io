@@ -12,7 +12,14 @@ type uniforms = {
   time: Regl.context => float,
 }
 
-let devicePixelRatio = () => Web.window->Web.devicePixelRatio
+let devicePixelRatio = () => {
+  let ratio = Web.window->Web.devicePixelRatio
+  if ratio > 1. {
+    1.
+  } else {
+    ratio
+  }
+}
 
 let uniforms = {
   backgroundColor: [0.1364, 0.31, 0.4211],
