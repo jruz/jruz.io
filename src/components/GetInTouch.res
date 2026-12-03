@@ -4,4 +4,4 @@ module View = {
     <a className="get-in-touch__link link" href={Contact.emailUrl()}> {React.string(label)} </a>
 }
 
-let mount = () => IslandRoot.render(Island.GetInTouch, <View label=Bio.data.tagline.action />)
+let mount = () => IslandRoot.render(Island.GetInTouch, <View label=Bio.tagline.action />)
