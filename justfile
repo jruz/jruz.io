@@ -23,6 +23,9 @@ setup:
 git-hooks:
     git config --local core.hooksPath .githooks
 
+icons-generate:
+    nu scripts/icons-generate.nu
+
 run:
     just traefik
     sandbox \

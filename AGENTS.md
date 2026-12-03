@@ -77,9 +77,11 @@ Content that must stay out of the static HTML goes in an island: add a variant t
 - `just fix` applies lint and format fixes.
 - `just test` runs unit tests.
 - `just tools::check` runs local config linters.
-- `just tools::test` runs Nushell tests.
+- `just nushell::test` runs Nushell tests.
 
 ## Development
+
+See `docs/icons.md` for site icon generation and review.
 
 Run `just setup`, then `just run`.
 
