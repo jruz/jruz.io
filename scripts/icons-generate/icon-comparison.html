@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site icon comparison</title>
+    <style>
+      @font-face {
+        font-family: "iA Writer Quattro";
+        src: url("../../node_modules/@fontsource/ia-writer-quattro/files/ia-writer-quattro-latin-400-normal.woff2");
+        font-display: swap;
+      }
+      body {
+        margin: 2rem;
+        background: #222;
+        color: #fff;
+        font:
+          16px "iA Writer Quattro",
+          sans-serif;
+      }
+      .icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+      .icon {
+        margin: 0;
+      }
+      .icon__preview {
+        width: 192px;
+        height: 192px;
+      }
+      .icon__label {
+        margin-top: 0.5rem;
+      }
+      .icon__small {
+        width: 32px;
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Site icon comparison</h1>
+    <p>Each image is shown at 192 × 192 and 32 × 32 pixels.</p>
+    <div class="icons">
+      <figure class="icon">
+        <img class="icon__preview" src="../../src/static/favicon.svg" alt="" />
+        <figcaption class="icon__label">favicon.svg</figcaption>
+        <img class="icon__small" src="../../src/static/favicon.svg" alt="" />
+      </figure>
+      <figure class="icon">
+        <img class="icon__preview" src="../../src/static/favicon.ico" alt="" />
+        <figcaption class="icon__label">favicon.ico</figcaption>
+        <img class="icon__small" src="../../src/static/favicon.ico" alt="" />
+      </figure>
+      <figure class="icon">
+        <img
+          class="icon__preview"
+          src="../../src/static/apple-touch-icon.png"
+          alt=""
+        />
+        <figcaption class="icon__label">apple-touch-icon.png</figcaption>
+        <img
+          class="icon__small"
+          src="../../src/static/apple-touch-icon.png"
+          alt=""
+        />
+      </figure>
+      <figure class="icon">
+        <img class="icon__preview" src="../../src/static/icon-192.png" alt="" />
+        <figcaption class="icon__label">icon-192.png</figcaption>
+        <img class="icon__small" src="../../src/static/icon-192.png" alt="" />
+      </figure>
+      <figure class="icon">
+        <img class="icon__preview" src="../../src/static/icon-512.png" alt="" />
+        <figcaption class="icon__label">icon-512.png</figcaption>
+        <img class="icon__small" src="../../src/static/icon-512.png" alt="" />
+      </figure>
+    </div>
+  </body>
+</html>
