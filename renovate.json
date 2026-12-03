@@ -1,7 +1,23 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "enabledManagers": ["npm"],
+  "enabledManagers": ["npm", "dockerfile", "nix", "custom.regex"],
+  "nix": {
+    "enabled": true,
+    "lockFileMaintenance": { "enabled": true }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^flake\\.nix$/"],
+      "matchStrings": [
+        "composeSrc\\.url = \"github:jruz/compose/(?<currentValue>v[^\"]+)\";"
+      ],
+      "depNameTemplate": "composeSrc",
+      "packageNameTemplate": "jruz/compose",
+      "datasourceTemplate": "github-tags"
+    }
+  ],
   "rangeStrategy": "pin",
   "semanticCommits": "disabled",
   "commitMessagePrefix": "[deps] {{{depName}}}:",
@@ -14,6 +30,23 @@
   "automergeStrategy": "squash",
   "rebaseWhen": "behind-base-branch",
   "packageRules": [
+    {
+      "matchManagers": ["custom.regex"],
+      "matchDepNames": ["composeSrc"],
+      "minimumReleaseAge": "0 days",
+      "postUpgradeTasks": {
+        "installTools": { "nix": {} },
+        "commands": [
+          "nix --extra-experimental-features 'nix-command flakes' flake update composeSrc"
+        ],
+        "fileFilters": ["flake.lock"],
+        "executionMode": "update"
+      }
+    },
+    {
+      "matchManagers": ["dockerfile"],
+      "pinDigests": false
+    },
     {
       "matchPackageNames": ["bun", "@types/bun"],
       "groupName": "Bun",

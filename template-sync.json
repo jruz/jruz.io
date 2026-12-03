@@ -5,6 +5,7 @@
     ".tools/nushell.just",
     "flake.lock",
     "flake.nix",
+    "renovate.json",
     "woodpecker-settings.yaml"
   ],
   "revision": "da23d01d598670559632db8e3de7c6d54567a32c",

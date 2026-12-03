@@ -19,7 +19,7 @@ ARG REVISION
 ENV REVISION=${REVISION}
 RUN pnpm vite build
 
-FROM docker.io/joseluisq/static-web-server:2-alpine
+FROM docker.io/joseluisq/static-web-server:2.44.3-alpine
 COPY config.toml /etc/config.toml
 COPY --from=builder /app/dist/ /public/
 EXPOSE 8080
