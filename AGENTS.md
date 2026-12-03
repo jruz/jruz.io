@@ -108,5 +108,8 @@ Keep HTML assertions in `playwright/client/`, including assertions about `<head>
 - `just playwright::run --project lighthouse` runs the local Lighthouse audit.
 - `just playwright::update-snapshots` updates the viewport baselines.
 - `just lighthouse::run URL` runs Lighthouse in a container against a deployed URL.
-- `just lighthouse::api URL` runs Lighthouse via PageSpeed Insights API.
+- `just lighthouse::api` runs mobile and desktop PageSpeed Insights audits.
+- `just lighthouse::api --mobile` runs only the mobile audit.
+- `just lighthouse::api --desktop` runs only the desktop audit.
+- Add a URL before the flag to audit a site other than `https://jruz.dev`.
 - Use `Skill(chrome)` to debug UI issues in a real browser
