@@ -1,11 +1,16 @@
 mod ts '.just/ts.just'
 mod bun '.just/bun.just'
+mod nushell '.just/nushell.just'
+mod just '.just/just.just'
+mod nix '.just/nix.just'
 mod tools '.just/tools.just'
 mod playwright '.just/playwright.just'
 mod dotenv '.just/dotenv.just'
 mod sops '.just/sops.just'
 mod lighthouse '.just/lighthouse.just'
 mod image '.just/image.just'
+
+import '.just/parallel.just'
 
 set dotenv-load
 
@@ -29,12 +34,22 @@ traefik:
     nu scripts/traefik.nu
 
 check:
-    just ts::check
-    just sops::sync-check
+    just parallel \
+        just::check \
+        nix::check \
+        nushell::check \
+        ts::check \
+        sops::sync-check
 
 fix:
-    just ts::fix
+    just parallel \
+        just::fix \
+        nix::fix \
+        nushell::fix \
+        ts::fix
 
 test:
-    just ts::test
-    just bun::test
+    just parallel \
+        ts::test \
+        bun::test \
+        nushell::test

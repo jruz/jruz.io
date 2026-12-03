@@ -22,13 +22,7 @@
         devShells.default = pkgs.mkShell {
           packages =
             (with pkgs; [
-              deadnix
-              fd
               just
-              nixfmt
-              nu-lint
-              nushell
-              statix
               unstable.woodpecker-cli
             ])
             ++
@@ -45,7 +39,6 @@
                 )
                 [
                   "check"
-                  "fix"
                 ];
         };
       }

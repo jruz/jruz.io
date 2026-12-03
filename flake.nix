@@ -31,18 +31,26 @@
         defaultPackages = with pkgs; [
           age
           compose
+          deadnix
           fd
+          ffmpeg
+          fira-mono
           just
+          nixfmt
+          nu-lint
           nushell
           podman
+          resvg
           ripgrep
           sandbox
           sops
+          statix
         ];
       in
       {
         devShells.default = pkgs.mkShell {
           packages = defaultPackages;
+          FIRA_MONO_FONT = "${pkgs.fira-mono}/share/fonts/truetype/FiraMono-Regular.ttf";
 
           shellHook = ''
             echo ""
