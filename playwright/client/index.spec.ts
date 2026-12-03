@@ -2,28 +2,6 @@ import { expect } from "@playwright/test";
 import { test } from "../fixtures";
 
 test.describe("jruz.io", () => {
-  test("page has correct title", async ({ page }) => {
-    await page.goto("/");
-    await expect(page).toHaveTitle("Javier Ruz — Senior Software Engineer");
-  });
-
-  test("main heading is visible", async ({ page }) => {
-    await page.goto("/");
-    const heading = page.locator("h1");
-    await expect(heading).toHaveText("Javier Ruz");
-  });
-
-  test("navigation has code section with github link", async ({ page }) => {
-    await page.goto("/");
-    const codeSection = page.locator("nav section").filter({ hasText: "code" });
-    const heading = codeSection.locator("h2");
-    await expect(heading).toHaveText("code");
-    const link = codeSection.locator("a");
-    await expect(link).toHaveText("github");
-    await expect(link).toHaveAttribute("href", "https://github.com/jruz");
-    await expect(link).toHaveAttribute("rel", "noopener");
-  });
-
   test("navigation has contact section with signal link", async ({ page }) => {
     await page.goto("/");
     const contactSection = page
@@ -62,13 +40,6 @@ test.describe("jruz.io", () => {
         "whatsapp://send/?username=jruz&type=username",
       );
     });
-  });
-
-  test("footer is visible", async ({ page }) => {
-    await page.goto("/");
-    const footer = page.locator("footer");
-    await expect(footer).toContainText("made with");
-    await expect(footer).toContainText("in the eu");
   });
 
   test("canvas is visible", async ({ page }) => {

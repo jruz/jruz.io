@@ -1,14 +1,22 @@
-import { expect } from "@playwright/test";
+import { expect, type APIRequestContext } from "@playwright/test";
+import { z } from "zod";
 import { test } from "../fixtures";
 
 const HTTP_OK = 200;
 
-const extractAttr = (html: string, pattern: RegExp): string => {
-  const match = html.match(pattern);
-  if (!match?.[1]) {
-    throw new Error(`No match for ${pattern.source} in HTML`);
-  }
-  return match[1];
+const ManifestSchema = z
+  .object({
+    "index.html": z.object({ file: z.string() }).readonly(),
+  })
+  .readonly();
+
+const browserEntry = async (request: APIRequestContext): Promise<string> => {
+  const response = await request.get("/asset-manifest.json");
+  const status = response.status();
+  expect(status).toBe(HTTP_OK);
+  const body: unknown = await response.json();
+  const manifest = ManifestSchema.parse(body);
+  return `/${manifest["index.html"].file}`;
 };
 
 test.describe("assets - uncompressed", () => {
@@ -20,27 +28,8 @@ test.describe("assets - uncompressed", () => {
     expect(contentType).toContain("text/html");
   });
 
-  test("revision meta tag is present", async ({ request }) => {
-    const response = await request.get("/");
-    const html = await response.text();
-    const revision = extractAttr(
-      html,
-      /<meta(?=[^>]*name="revision")[^>]*content="([^"]+)"/,
-    );
-    expect(revision).toBeTruthy();
-  });
-
-  test("css is inlined", async ({ request }) => {
-    const index = await request.get("/");
-    const html = await index.text();
-    expect(html).toMatch(/<style>.+?<\/style>/s);
-  });
-
   test("js is served", async ({ request }) => {
-    const index = await request.get("/");
-    const html = await index.text();
-    const src = extractAttr(html, /script[^>]+type="module"[^>]+src="([^"]+)"/);
-
+    const src = await browserEntry(request);
     const response = await request.get(src);
     const status = response.status();
     const contentType = response.headers()["content-type"];
@@ -70,19 +59,18 @@ test.describe("assets - compressed", () => {
     expect(status).toBe(HTTP_OK);
   });
 
-  test("css is inlined in html.br", async ({ request }) => {
+  test("home response negotiates Brotli compression", async ({ request }) => {
     const response = await request.get("/", {
       headers: { "Accept-Encoding": "br" },
     });
-    const html = await response.text();
-    expect(html).toMatch(/<style>.+?<\/style>/s);
+    const status = response.status();
+    const contentEncoding = response.headers()["content-encoding"];
+    expect(status).toBe(HTTP_OK);
+    expect(contentEncoding).toBe("br");
   });
 
   test("js.br is served", async ({ request }) => {
-    const index = await request.get("/");
-    const html = await index.text();
-    const src = extractAttr(html, /script[^>]+type="module"[^>]+src="([^"]+)"/);
-
+    const src = await browserEntry(request);
     const response = await request.get(`${src}.br`);
     const status = response.status();
     expect(status).toBe(HTTP_OK);

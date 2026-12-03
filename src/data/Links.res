@@ -8,4 +8,5 @@ type section = {
   links: array<link>,
 }
 
-let code = {title: "code", links: [{label: "github", href: "https://github.com/jruz"}]}
+let github = {label: "github", href: "https://github.com/jruz"}
+let code = {title: "code", links: [github]}
