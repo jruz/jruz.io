@@ -1,24 +1,11 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { z } from "zod";
 import { log } from "./log.ts";
 
 const API = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
-
-type Category = "performance" | "accessibility" | "best-practices" | "seo";
-
-type Metric =
-  | "first-contentful-paint"
-  | "largest-contentful-paint"
-  | "total-blocking-time"
-  | "cumulative-layout-shift"
-  | "speed-index";
-
-const CATEGORIES: Category[] = [
-  "performance",
-  "accessibility",
-  "best-practices",
-  "seo",
-];
-
-const METRICS: Metric[] = [
+const REPORT = "./lighthouse-results/pagespeed-mobile.json";
+const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
+const METRICS = [
   "first-contentful-paint",
   "largest-contentful-paint",
   "total-blocking-time",
@@ -26,96 +13,150 @@ const METRICS: Metric[] = [
   "speed-index",
 ];
 
-type CategoryResult = {
-  score: number;
-};
+const AuditSchema = z
+  .object({
+    description: z.string().optional(),
+    details: z
+      .object({
+        overallSavingsBytes: z.number().optional(),
+        overallSavingsMs: z.number().optional(),
+      })
+      .optional(),
+    displayValue: z.string().optional(),
+    errorMessage: z.string().optional(),
+    score: z.number().nullable(),
+    scoreDisplayMode: z.string(),
+    title: z.string(),
+  })
+  .readonly();
 
-type AuditResult = {
-  title: string;
-  displayValue: string;
-  score: number;
-};
+const CategorySchema = z.object({ score: z.number().nullable() }).readonly();
+const RuntimeErrorSchema = z.object({ message: z.string() }).readonly();
+const KeySchema = z.string();
+const AuditMapSchema = z.record(KeySchema, AuditSchema);
+const CategoryMapSchema = z.record(KeySchema, CategorySchema);
+const LighthouseResultSchema = z
+  .object({
+    audits: AuditMapSchema,
+    categories: CategoryMapSchema,
+    runtimeError: RuntimeErrorSchema.optional(),
+  })
+  .readonly();
+const ResponseSchema = z
+  .object({ lighthouseResult: LighthouseResultSchema })
+  .readonly();
+const StatusResultSchema = z
+  .object({ runtimeError: RuntimeErrorSchema.optional() })
+  .readonly();
+const StatusSchema = z
+  .object({ lighthouseResult: StatusResultSchema })
+  .readonly();
 
-type LighthouseResponse = {
-  lighthouseResult: {
-    categories: Record<Category, CategoryResult>;
-    audits: Record<Metric, AuditResult>;
-  };
-};
+type Audit = z.infer<typeof AuditSchema>;
 
-function isLighthouseResponse(data: unknown): data is LighthouseResponse {
-  return (
-    typeof data === "object" && data !== null && "lighthouseResult" in data
-  );
+function score(value: number | null): string {
+  if (value === null) return "N/A";
+  const rounded = Math.round(value * 100);
+  return String(rounded);
 }
 
-function buildUrl(targetUrl: string, apiKey: string): string {
-  const params = [
-    `url=${targetUrl}`,
-    ...CATEGORIES.map((c) => `category=${c}`),
-    "strategy=mobile",
-    `key=${apiKey}`,
-  ];
-  return `${API}?${params.join("&")}`;
+function printAudit(id: string, audit: Audit): void {
+  const display =
+    audit.displayValue === undefined ? "" : ` — ${audit.displayValue}`;
+  log.info(`  ${audit.title} [${id}] (${score(audit.score)})${display}`);
+  if (audit.description !== undefined) log.info(`    ${audit.description}`);
+  if (audit.details?.overallSavingsMs !== undefined) {
+    log.info(
+      `    Potential time savings: ${Math.round(audit.details.overallSavingsMs)} ms`,
+    );
+  }
+  if (audit.details?.overallSavingsBytes !== undefined) {
+    log.info(
+      `    Potential transfer savings: ${Math.round(audit.details.overallSavingsBytes / 1024)} KiB`,
+    );
+  }
+  if (audit.errorMessage !== undefined)
+    log.info(`    Error: ${audit.errorMessage}`);
 }
 
-function toScore(score: number): number {
-  return Math.round(score * 100);
-}
+async function main(): Promise<void> {
+  const url = process.argv[2];
+  if (!url) throw new Error("Usage: lighthouse-api.ts <url>");
+  const apiKey = process.env["LIGHTHOUSE_API_KEY"];
+  if (!apiKey) throw new Error("LIGHTHOUSE_API_KEY is required");
 
-function printScores(categories: Record<Category, CategoryResult>): void {
+  const requestUrl = new URL(API);
+  requestUrl.searchParams.set("url", url);
+  CATEGORIES.forEach((category) => {
+    requestUrl.searchParams.append("category", category);
+  });
+  requestUrl.searchParams.set("strategy", "mobile");
+  requestUrl.searchParams.set("key", apiKey);
+  log.info(`Running PageSpeed Insights for ${url}`);
+
+  const response = await fetch(requestUrl);
+  if (!response.ok)
+    throw new Error(`API returned ${response.status}: ${response.statusText}`);
+  const data: unknown = await response.json();
+  await mkdir("./lighthouse-results", { recursive: true });
+  const serialized = JSON.stringify(data, null, 2);
+  const redacted = serialized.replaceAll(apiKey, "[redacted]");
+  await writeFile(REPORT, redacted);
+  log.info(`Full response: ${REPORT}`);
+
+  const status = StatusSchema.parse(data);
+  if (status.lighthouseResult.runtimeError !== undefined) {
+    throw new Error(
+      `Lighthouse error: ${status.lighthouseResult.runtimeError.message}`,
+    );
+  }
+  const { lighthouseResult } = ResponseSchema.parse(data);
+  const { categories, audits } = lighthouseResult;
   log.info("Scores:");
   CATEGORIES.forEach((name) => {
-    const score = toScore(categories[name].score);
-    log.info(`  ${name.padEnd(16)} ${score}`);
+    const category = categories[name];
+    if (category === undefined) throw new Error(`Missing category: ${name}`);
+    log.info(`  ${name.padEnd(16)} ${score(category.score)}`);
   });
-}
-
-function printMetrics(audits: Record<Metric, AuditResult>): void {
   log.info("Metrics:");
   METRICS.forEach((id) => {
     const audit = audits[id];
-    const score = toScore(audit.score);
+    if (audit === undefined) throw new Error(`Missing metric: ${id}`);
+    const display =
+      audit.displayValue === undefined ? "N/A" : audit.displayValue;
     log.info(
-      `  ${audit.title.padEnd(30)} ${audit.displayValue.padStart(10)}  (${score})`,
+      `  ${audit.title.padEnd(30)} ${display.padStart(10)}  (${score(audit.score)})`,
     );
   });
-}
-
-async function main() {
-  const url = process.argv[2];
-  if (!url) {
-    log.error("Usage: lighthouse-api.ts <url>");
-    process.exit(1);
-  }
-
-  const apiKey = process.env["LIGHTHOUSE_API_KEY"];
-  if (!apiKey) {
-    log.error("LIGHTHOUSE_API_KEY is required");
-    process.exit(1);
-  }
-
-  const requestUrl = buildUrl(url, apiKey);
-
-  log.info(`Running PageSpeed Insights for ${url}`);
-
-  try {
-    const res = await fetch(requestUrl);
-    if (!res.ok) {
-      throw new Error(`API returned ${res.status}: ${res.statusText}`);
-    }
-    const data: unknown = await res.json();
-    if (!isLighthouseResponse(data)) {
-      throw new Error("Unexpected API response format");
-    }
-    const { categories, audits } = data.lighthouseResult;
-    printScores(categories);
-    printMetrics(audits);
-  } catch (err: unknown) {
-    const message = String(err);
-    log.error(message);
-    process.exit(1);
+  log.info("Failed audits (lowest scores first):");
+  const failed = Object.entries(audits)
+    .filter(
+      ([, audit]) =>
+        audit.score !== null &&
+        audit.score < 0.9 &&
+        (audit.scoreDisplayMode === "numeric" ||
+          audit.scoreDisplayMode === "binary"),
+    )
+    .sort(([, a], [, b]) => Number(a.score) - Number(b.score));
+  if (failed.length === 0) log.info("  None");
+  failed.forEach(([id, audit]) => {
+    printAudit(id, audit);
+  });
+  const errors = Object.entries(audits).filter(
+    ([, audit]) => audit.scoreDisplayMode === "error",
+  );
+  if (errors.length > 0) {
+    log.info("Audit errors:");
+    errors.forEach(([id, audit]) => {
+      printAudit(id, audit);
+    });
   }
 }
 
-await main();
+try {
+  await main();
+} catch (error: unknown) {
+  const message = String(error);
+  log.error(message);
+  process.exitCode = 1;
+}
