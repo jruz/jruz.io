@@ -24,8 +24,13 @@ export default defineConfig({
   fullyParallel: true,
   projects: [
     {
-      name: "mobile",
+      name: "server",
+      testMatch: "**/server/**/*.spec.ts",
+    },
+    {
+      name: "mobile-small",
       testIgnore: "**/lighthouse.spec.ts",
+      testMatch: "**/client/**/*.spec.ts",
       use: {
         browserName: "chromium",
         viewport: { height: 844, width: 390 },
@@ -34,6 +39,7 @@ export default defineConfig({
     {
       name: "mobile-large",
       testIgnore: "**/lighthouse.spec.ts",
+      testMatch: "**/client/**/*.spec.ts",
       use: {
         browserName: "chromium",
         viewport: { height: 932, width: 430 },
@@ -42,6 +48,7 @@ export default defineConfig({
     {
       name: "desktop",
       testIgnore: "**/lighthouse.spec.ts",
+      testMatch: "**/client/**/*.spec.ts",
       use: {
         browserName: "chromium",
         viewport: { height: 900, width: 1440 },

@@ -12,7 +12,8 @@ run *ARGS:
             []
         } else {
             [
-                '--project' 'mobile'
+                '--project' 'server'
+                '--project' 'mobile-small'
                 '--project' 'mobile-large'
                 '--project' 'desktop'
             ]
