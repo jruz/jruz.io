@@ -10,6 +10,7 @@ services:
       run:
         volume:
           - "./scripts:/app/scripts:ro"
+          - "${HOME}/dev/projects/minisforum/server/certificate/mini.crt:/app/mini-ca.crt:ro"
           - "./lighthouse-results:/app/lighthouse-results"
     command: [pnpm, exec, jiti, "...${LIGHTHOUSE_ARGS}"]
     sops_file: .env.test.yaml

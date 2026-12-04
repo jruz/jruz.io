@@ -5,6 +5,10 @@ ARG PNPM_VERSION
 RUN --mount=type=cache,target=/root/.npm \
     npm install --global pnpm@${PNPM_VERSION}
 
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    apt-get update && apt-get install --yes --no-install-recommends libnss3-tools
+
 WORKDIR /app
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 

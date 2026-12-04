@@ -1,6 +1,14 @@
-import Table from "cli-table3";
-import pc from "picocolors";
 import { readFileSync } from "node:fs";
+import { styleText } from "node:util";
+import { formatTable } from "./lib/table.ts";
+
+const pc = {
+  bold: (text: string): string => styleText("bold", text),
+  dim: (text: string): string => styleText("dim", text),
+  green: (text: string): string => styleText("green", text),
+  red: (text: string): string => styleText("red", text),
+  yellow: (text: string): string => styleText("yellow", text),
+};
 
 type Category = "performance" | "accessibility" | "best-practices" | "seo";
 
@@ -21,7 +29,9 @@ type RawAudit = {
 };
 
 type RawReport = {
-  categories: Record<Category, { score: number }>;
+  categories: Record<Category, { score: number | null }> & {
+    "agentic-browsing": { auditRefs: { id: string; weight: number }[] };
+  };
   audits: Record<string, RawAudit>;
   runtimeError?: { code: string; message: string };
 };
@@ -45,6 +55,7 @@ type UnusedJs = { url: string; wastedBytes: number; wastedPercent: number };
 
 type Report = {
   scores: Record<Category, number>;
+  agentic: string;
   metrics: MetricEntry[];
   failingAudits: AuditIssue[];
   mainThread: ThreadWork[];
@@ -182,8 +193,23 @@ function parseUnusedJs(raw: RawReport): UnusedJs[] {
   return items.map(toUnusedJs);
 }
 
+function parseAgentic(raw: RawReport): string {
+  const refs = raw.categories["agentic-browsing"].auditRefs.filter(
+    (ref) => ref.weight > 0,
+  );
+  const scores = refs
+    .map((ref) => {
+      const audit = raw.audits[ref.id];
+      if (!audit) throw new Error(`Missing agentic audit: ${ref.id}`);
+      return audit.score;
+    })
+    .filter((score) => score !== null);
+  return `${scores.filter((score) => score >= 0.9).length}/${scores.length}`;
+}
+
 function parseReport(raw: RawReport): Report {
   return {
+    agentic: parseAgentic(raw),
     failingAudits: parseFailingAudits(raw),
     longTasksCount: parseLongTasksCount(raw),
     mainThread: parseMainThread(raw),
@@ -209,13 +235,11 @@ function scoreRow(
 }
 
 function renderScores(mobile: Report, desktop: Report): string {
-  const table = new Table({
-    head: ["Category", "Mobile", "Desktop"],
-    style: { head: ["cyan"] },
-  });
   const rows = CATEGORIES.map((c) => scoreRow(c, mobile, desktop));
-  rows.forEach((row) => table.push(row));
-  return table.toString();
+  return formatTable(
+    ["Category", "Mobile", "Desktop"],
+    [...rows, ["agentic-browsing", mobile.agentic, desktop.agentic]],
+  );
 }
 
 function findMetric(report: Report, id: Metric): MetricEntry {
@@ -241,13 +265,8 @@ function metricRow(
 }
 
 function renderMetrics(mobile: Report, desktop: Report): string {
-  const table = new Table({
-    head: ["Metric", "Mobile", "Desktop"],
-    style: { head: ["cyan"] },
-  });
   const rows = METRICS.map((id) => metricRow(id, mobile, desktop));
-  rows.forEach((row) => table.push(row));
-  return table.toString();
+  return formatTable(["Metric", "Mobile", "Desktop"], rows);
 }
 
 function formatSavings(savings: Record<string, number> | undefined): string {
@@ -318,6 +337,11 @@ function renderActionable(report: Report): string {
 
 type Paths = { mobileJson: string; desktopJson: string };
 
+const PATHS: Paths = {
+  desktopJson: "lighthouse-results/desktop.report.json",
+  mobileJson: "lighthouse-results/mobile.report.json",
+};
+
 function toHtmlPath(jsonPath: string): string {
   return jsonPath.replace(/\.json$/, ".html");
 }
@@ -355,19 +379,12 @@ function render(mobile: Report, desktop: Report, paths: Paths): string {
 }
 
 function main(): void {
-  const mobilePath = process.argv[2];
-  const desktopPath = process.argv[3];
-  if (!mobilePath || !desktopPath) {
-    console.error("Usage: lighthouse-report.ts <mobile.json> <desktop.json>");
-    process.exit(1);
-  }
   try {
-    const mobileRaw = readReport(mobilePath);
-    const desktopRaw = readReport(desktopPath);
+    const mobileRaw = readReport(PATHS.mobileJson);
+    const desktopRaw = readReport(PATHS.desktopJson);
     const mobile = parseReport(mobileRaw);
     const desktop = parseReport(desktopRaw);
-    const paths = { desktopJson: desktopPath, mobileJson: mobilePath };
-    const output = render(mobile, desktop, paths);
+    const output = render(mobile, desktop, PATHS);
     console.log(output);
   } catch (err: unknown) {
     const message = String(err);

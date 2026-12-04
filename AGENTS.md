@@ -107,7 +107,7 @@ Keep HTML assertions in `playwright/client/`, including assertions about `<head>
 - `just playwright::run` runs the browser tests for the viewports in `playwright.config.ts`.
 - `just playwright::run --project lighthouse` runs the local Lighthouse audit.
 - `just playwright::update-snapshots` updates the viewport baselines.
-- `just lighthouse::run URL` runs Lighthouse in a container against a deployed URL.
+- `just lighthouse::local URL` runs Lighthouse in a container against a deployed or local dev URL.
 - `just lighthouse::api` runs mobile and desktop PageSpeed Insights audits.
 - `just lighthouse::api --mobile` runs only the mobile audit.
 - `just lighthouse::api --desktop` runs only the desktop audit.

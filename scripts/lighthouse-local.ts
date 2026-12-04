@@ -1,5 +1,6 @@
 import { chromium } from "@playwright/test";
 import { spawnSync } from "node:child_process";
+import { homedir } from "node:os";
 import { log } from "./log.ts";
 
 type Preset = "mobile" | "desktop";
@@ -41,16 +42,27 @@ const audit = (url: string, preset: Preset): void => {
 const main = (): void => {
   const url = process.argv[2];
   if (!url) {
-    log.error("Usage: lighthouse-run.ts <url>");
+    log.error("Usage: lighthouse-local.ts <url>");
     process.exit(1);
+  }
+  if (new URL(url).hostname.endsWith(".dev.mini")) {
+    const database = `${homedir()}/.local/share/pki/nssdb`;
+    run("mkdir", ["--parents", database]);
+    run("certutil", ["-N", "-d", `sql:${database}`, "--empty-password"]);
+    run("certutil", [
+      "-A",
+      "-d",
+      `sql:${database}`,
+      "-n",
+      "Mini Root CA",
+      "-t",
+      "C,,",
+      "-i",
+      "/app/mini-ca.crt",
+    ]);
   }
   audit(url, "mobile");
   audit(url, "desktop");
-  run("node_modules/.bin/jiti", [
-    "scripts/lighthouse-report.ts",
-    "./lighthouse-results/mobile.report.json",
-    "./lighthouse-results/desktop.report.json",
-  ]);
 };
 
 main();

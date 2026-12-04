@@ -1,7 +1,8 @@
 set working-directory := '..'
 
-run URL="https://jruz.dev":
-    just lighthouse::compose scripts/lighthouse-run.ts {{ quote(URL) }}
+local URL="https://jruz.dev.mini":
+    just lighthouse::compose scripts/lighthouse-local.ts {{ quote(URL) }}
+    sandbox bun scripts/lighthouse-report.ts
 
 api *ARGS:
     just lighthouse::compose scripts/lighthouse-api.ts {{ quote(ARGS) }}
