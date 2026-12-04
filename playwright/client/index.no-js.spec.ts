@@ -62,7 +62,17 @@ test("document includes the revision, inline styles, and browser entry", async (
   const inlineStyles = page.locator("head style");
   const browserEntry = page.locator('script[type="module"][src^="/assets/"]');
   await expect(revision).toHaveAttribute("content", /\S/);
-  await expect(inlineStyles).not.toBeEmpty();
+  const styles = await inlineStyles.textContent();
+  const embeddedFonts = styles?.match(/data:font\/woff2;base64,/g);
+  expect(embeddedFonts).toHaveLength(2);
+  const fontsLoaded = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [
+      document.fonts.check('16px "iA Writer Mono"'),
+      document.fonts.check('16px "iA Writer Quattro"'),
+    ];
+  });
+  expect(fontsLoaded).toEqual([true, true]);
   await expect(browserEntry).toHaveAttribute("src", /\.js$/);
 });
 

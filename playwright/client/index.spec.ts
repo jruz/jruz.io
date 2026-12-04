@@ -67,7 +67,7 @@ test.describe("jruz.io", () => {
             - link "github"
     `);
     await expect(footer).toMatchAriaSnapshot(`
-      - text: made with ♥ in the eu
+      - text: made with ♥︎ in the eu
     `);
     await expect(canvas).toHaveAttribute("aria-hidden", "true");
   });

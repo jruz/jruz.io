@@ -1,5 +1,29 @@
-@import url("@fontsource/ia-writer-quattro/latin-400.css");
-@import url("@fontsource/ia-writer-mono/latin-400.css");
+@font-face {
+  font-family: "Noto Heart";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/noto-heart.ttf?inline") format("truetype");
+  unicode-range: U+2665;
+}
+
+@font-face {
+  font-family: "iA Writer Quattro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/ia-writer-quattro/files/ia-writer-quattro-latin-400-normal.woff2?inline")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "iA Writer Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/ia-writer-mono/files/ia-writer-mono-latin-400-normal.woff2?inline")
+    format("woff2");
+}
 
 :root {
   --fg: #fff;
@@ -110,6 +134,10 @@
   color: var(--fg-footer);
   text-align: center;
   padding-bottom: 1rem;
+}
+
+.page__footer-heart {
+  font-family: "Noto Heart", sans-serif;
 }
 
 .island {
