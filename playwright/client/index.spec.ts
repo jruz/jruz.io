@@ -72,6 +72,106 @@ test.describe("jruz.io", () => {
     await expect(canvas).toHaveAttribute("aria-hidden", "true");
   });
 
+  test("mobile navigation places code left of contact", async ({ page }) => {
+    await page.setViewportSize({ height: 844, width: 390 });
+    await page.goto("/");
+    const code = page.getByRole("heading", { name: "code" });
+    const contact = page.getByRole("heading", { name: "contact" });
+    const codeBox = await code.boundingBox();
+    const contactBox = await contact.boundingBox();
+    if (codeBox === null || contactBox === null) {
+      throw new Error("Navigation headings have no bounding box");
+    }
+    expect(codeBox.x).toBeLessThan(contactBox.x);
+    expect(codeBox.y).toBe(contactBox.y);
+  });
+
+  [
+    {
+      direction: "row-reverse",
+      height: 699,
+      titleMargin: 699 * 0.13,
+      width: 499,
+    },
+    {
+      direction: "row-reverse",
+      height: 700,
+      titleMargin: 700 * 0.2,
+      width: 499,
+    },
+    {
+      direction: "row-reverse",
+      height: 759,
+      titleMargin: 759 * 0.2,
+      width: 499,
+    },
+    {
+      direction: "row-reverse",
+      height: 760,
+      titleMargin: 760 * 0.22,
+      width: 499,
+    },
+    {
+      direction: "row",
+      height: 699,
+      titleMargin: 699 / 3 - 25 * 0.6 - 32,
+      width: 500,
+    },
+    {
+      direction: "row",
+      height: 700,
+      titleMargin: 700 / 3 - 25 * 0.6 - 32,
+      width: 500,
+    },
+    {
+      direction: "row",
+      height: 759,
+      titleMargin: 759 / 3 - 25 * 0.6 - 32,
+      width: 500,
+    },
+    {
+      direction: "row",
+      height: 760,
+      titleMargin: 760 / 3 - 25 * 0.6 - 32,
+      width: 500,
+    },
+  ].forEach(({ direction, height, titleMargin, width }) => {
+    test(`layout at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ height, width });
+      await page.goto("/");
+      const navigation = page.getByRole("navigation");
+      await expect(navigation).toHaveCSS("flex-direction", direction);
+      const title = page.getByRole("heading", { level: 1 });
+      const margin = await title.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).marginTop),
+      );
+      expect(margin).toBeCloseTo(titleMargin, 1);
+    });
+  });
+
+  test("contact loading preserves navigation layout", async ({ page }) => {
+    const contactReady = Promise.withResolvers<boolean>();
+    await page.route("**/assets/Contact.res-*.js", async (route) => {
+      await contactReady.promise;
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const contact = page.locator("#island-contact");
+    const code = page.getByRole("heading", { name: "code" });
+    await page.evaluate(() => document.fonts.ready);
+    const contactLinks = contact.getByRole("link");
+    await expect(contactLinks).toHaveCount(0);
+    const beforeContact = await contact.boundingBox();
+    const beforeCode = await code.boundingBox();
+    contactReady.resolve(true);
+    const whatsapp = page.getByRole("link", { name: "whatsapp" });
+    await expect(whatsapp).toBeVisible();
+    const afterContact = await contact.boundingBox();
+    const afterCode = await code.boundingBox();
+    expect(afterContact).toEqual(beforeContact);
+    expect(afterCode).toEqual(beforeCode);
+  });
+
   test("contact links have accessible target sizes", async ({ page }) => {
     await page.goto("/");
     const contact = page.locator("nav section").filter({ hasText: "contact" });

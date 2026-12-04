@@ -33,7 +33,16 @@ export default defineConfig({
       testMatch: "**/client/**/*.spec.ts",
       use: {
         browserName: "chromium",
-        viewport: { height: 844, width: 390 },
+        viewport: { height: 635, width: 375 },
+      },
+    },
+    {
+      name: "mobile-medium",
+      testIgnore: "**/lighthouse.spec.ts",
+      testMatch: "**/client/**/*.spec.ts",
+      use: {
+        browserName: "chromium",
+        viewport: { height: 700, width: 402 },
       },
     },
     {
@@ -42,7 +51,7 @@ export default defineConfig({
       testMatch: "**/client/**/*.spec.ts",
       use: {
         browserName: "chromium",
-        viewport: { height: 932, width: 430 },
+        viewport: { height: 780, width: 440 },
       },
     },
     {

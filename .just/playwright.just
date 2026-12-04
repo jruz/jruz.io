@@ -14,6 +14,7 @@ run *ARGS:
             [
                 '--project' 'server'
                 '--project' 'mobile-small'
+                '--project' 'mobile-medium'
                 '--project' 'mobile-large'
                 '--project' 'desktop-small'
                 '--project' 'desktop-large'

@@ -17,7 +17,7 @@ module List = {
 module Section = {
   @react.component
   let make = (~title, ~children) =>
-    <section>
+    <section className="nav__section">
       <h2 className="nav__title"> {React.string(title)} </h2>
       children
     </section>
