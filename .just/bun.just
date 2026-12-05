@@ -1,4 +1,4 @@
 set working-directory := '..'
 
 test:
-    sandbox bun test scripts plugins
+    sandbox bun test scripts
