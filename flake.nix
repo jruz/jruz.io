@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
     flake-utils.url = "github:numtide/flake-utils";
-    composeSrc.url = "github:jruz/compose/v0.6.0";
+    composeSrc.url = "github:jruz/compose/v0.7.0";
   };
 
   outputs =
