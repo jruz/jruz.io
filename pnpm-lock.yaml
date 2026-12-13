@@ -176,11 +176,11 @@ importers:
   .:
     dependencies:
       '@fontsource/ia-writer-mono':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource/ia-writer-quattro':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 5.3.1
+        version: 5.3.1
       '@rescript/react':
         specifier: 0.15.0
         version: 0.15.0(@rescript/runtime@12.3.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -482,11 +482,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/ia-writer-mono@5.3.0':
-    resolution: {integrity: sha512-8eyf6/Cf1lFOtgzAYtY57qXwuUDbRlqjaa8aW0DBdLc7z1CBxRvNUq6hj6CMdeCym+hhfNCp8oLl305PEF+6ew==}
+  '@fontsource/ia-writer-mono@5.3.1':
+    resolution: {integrity: sha512-N8I8HQlNFIopWDtCyoqdSebDB0UwSfeg1V5x4Ut7SdMDAGWenj9frE15m+CBmnr3zUMJ1GidgXcsn95NkgcpbA==}
 
-  '@fontsource/ia-writer-quattro@5.3.0':
-    resolution: {integrity: sha512-J249e+/1kBy9YzJ1JKRPDm0V3ELGwqSlxf3WlB7qNiExLA+kXGN+VwOhILNH21ZcezFVilvA9+ev2r/kZSyy/g==}
+  '@fontsource/ia-writer-quattro@5.3.1':
+    resolution: {integrity: sha512-D/3+sPhk7TzaM2a/AK9pBlEPVIDVNfCuL7vKzEMhqO8LLVlSMDlVdTJoP7sqPsJypZFHdZsQ+y21z2duFcclWw==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -2386,9 +2386,9 @@ snapshots:
   '@esbuild/win32-x64@0.27.4':
     optional: true
 
-  '@fontsource/ia-writer-mono@5.3.0': {}
+  '@fontsource/ia-writer-mono@5.3.1': {}
 
-  '@fontsource/ia-writer-quattro@5.3.0': {}
+  '@fontsource/ia-writer-quattro@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
