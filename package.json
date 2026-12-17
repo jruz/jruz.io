@@ -29,7 +29,7 @@
     "@playwright/test": "1.65.2",
     "@tsconfig/strictest": "2.0.9",
     "@types/bun": "1.4.5",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "glsl-noise": "0.0.0",
     "glslify": "7.1.1",
     "jiti": "2.7.0",
