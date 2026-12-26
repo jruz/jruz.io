@@ -28,7 +28,7 @@
     "@oxlint/plugins": "1.95.0",
     "@playwright/test": "1.65.2",
     "@tsconfig/strictest": "2.0.9",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "glsl-noise": "0.0.0",
     "glslify": "7.1.1",
@@ -49,7 +49,7 @@
     "vite-plugin-compression": "0.5.1"
   },
   "engines": {
-    "bun": "1.4.5",
+    "bun": "1.5.0",
     "node": "26.15.1",
     "pnpm": "12.30.1"
   }
